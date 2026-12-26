@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://practa11y.com/schemas/wcag-2.2.schema.json",
+  "title": "PRACTA11Y WCAG 2.2 Engineering Checklist Dataset",
+  "description": "Machine-readable WCAG 2.2 success criteria for engineering checklists, automated testing, and documentation. Covers all active Level A and Level AA criteria plus the three new WCAG 2.2 Level AAA criteria.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "standard",
+    "maintainedBy",
+    "website",
+    "notes",
+    "criteria"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Dataset version, independent of the WCAG standard version."
+    },
+    "standard": {
+      "type": "string",
+      "const": "WCAG 2.2"
+    },
+    "maintainedBy": {
+      "type": "string",
+      "const": "PRACTA11Y LTD"
+    },
+    "website": {
+      "type": "string",
+      "const": "https://practa11y.com"
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Must explain that 4.1.1 Parsing is obsolete and removed in WCAG 2.2."
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 58,
+      "maxItems": 58,
+      "items": {
+        "$ref": "#/$defs/criterion"
+      }
+    }
+  },
+  "$defs": {
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "principle",
+        "guideline",
+        "level",
+        "newInWcag22",
+        "understandingUrl",
+        "summary",
+        "howToTest",
+        "compliance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[1-4]\\.[0-9]+\\.[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "principle": {
+          "type": "string",
+          "enum": ["Perceivable", "Operable", "Understandable", "Robust"]
+        },
+        "guideline": {
+          "type": "string",
+          "pattern": "^[1-4]\\.[0-9]+ .+"
+        },
+        "level": {
+          "type": "string",
+          "enum": ["A", "AA", "AAA"]
+        },
+        "newInWcag22": {
+          "type": "boolean"
+        },
+        "understandingUrl": {
+          "type": "string",
+          "pattern": "^https://www\\.w3\\.org/WAI/WCAG22/Understanding/[a-z0-9-]+\\.html$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 20
+        },
+        "howToTest": {
+          "$ref": "#/$defs/howToTest"
+        },
+        "compliance": {
+          "$ref": "#/$defs/compliance"
+        },
+        "guidePath": {
+          "type": "string",
+          "pattern": "^guides/[a-z0-9.-]+\\.md$"
+        }
+      }
+    },
+    "howToTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["automated", "axeRules", "manualSteps"],
+      "properties": {
+        "automated": {
+          "type": "boolean"
+        },
+        "axeRules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          }
+        },
+        "manualSteps": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eaa", "ukPsbar", "adaTitleII"],
+      "properties": {
+        "eaa": { "type": "boolean" },
+        "ukPsbar": { "type": "boolean" },
+        "adaTitleII": { "type": "boolean" }
+      }
+    }
+  }
+}
