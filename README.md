@@ -1,67 +1,145 @@
-# WCAG 2.2 Practical Developer Checklist (Level A & AA)
+# WCAG 2.2 Engineering Checklist and Dataset
 
-Maintained by **[Practa11y](https://github.com/practa11y)** (`PRACTA11Y LTD`, UK). A concise, engineering-first checklist for shipping accessible web apps aligned with **WCAG 2.2 Level A & AA**.
+Maintained by **PRACTA11Y LTD**. This repository is a developer-ready WCAG 2.2 checklist: a machine-readable dataset, a JSON Schema, deep-dive guides for the new WCAG 2.2 success criteria, and a zero-dependency validator.
 
-## 1. Perceivable
-- [ ] **Text alternatives (1.1.1):** Every meaningful image, icon button, and SVG has accurate `alt` text or an accessible name; decorative visuals use `alt=""` or `aria-hidden="true"`.
-- [ ] **Captions & transcripts (1.2.1–1.2.5):** Pre-recorded video has captions; audio-only media has transcripts.
-- [ ] **Semantic structure (1.3.1):** Use real headings (`h1`–`h6` in order), landmarks (`header`, `nav`, `main`, `footer`), lists, and `<label for="...">` on every form input.
-- [ ] **Color & contrast (1.4.1, 1.4.3, 1.4.11):** Never rely on color alone; text contrast is at least **4.5:1** (3:1 for large text) and UI component/focus borders are at least **3:1**.
-- [ ] **Reflow & zoom (1.4.4, 1.4.10):** Content stays usable at 200% text zoom and 320px viewport width without horizontal scrolling.
+Use it to review web applications against WCAG 2.2, feed criterion metadata into engineering tools, and test the nine success criteria added in WCAG 2.2.
 
-## 2. Operable
-- [ ] **Full keyboard access (2.1.1, 2.1.2):** Every interactive control works with `Tab`, `Shift+Tab`, `Enter`, `Space`, and arrow keys, with zero keyboard traps.
-- [ ] **Skip link & clear page titles (2.4.1, 2.4.2):** Include a "Skip to main content" link and unique, descriptive `<title>` values.
-- [ ] **Visible, unobscured focus (2.4.7, 2.4.11 — WCAG 2.2):** Focused elements always show a clear focus indicator and are never hidden behind sticky headers, footers, or cookie banners.
-- [ ] **Dragging alternatives (2.5.7 — WCAG 2.2):** Any drag-and-drop interaction also works with a single-pointer click/tap alternative.
-- [ ] **Target size (2.5.8 — WCAG 2.2):** Interactive touch/click targets are at least **24 × 24 CSS px** (or have adequate spacing).
+## What is in this repository
 
-## 3. Understandable
-- [ ] **Language attribute (3.1.1):** `<html lang="en">` (or appropriate BCP 47 tag) is set.
-- [ ] **Consistent help (3.2.6 — WCAG 2.2):** Help links, contact details, or chat triggers appear in a consistent location across pages.
-- [ ] **Error identification & recovery (3.3.1, 3.3.3):** Form errors clearly state what went wrong in text and how to fix it, programmatically tied to the field with `aria-describedby`.
-- [ ] **Redundant entry (3.3.7 — WCAG 2.2):** Don't make users re-enter information already provided in the same multi-step flow.
-- [ ] **Accessible authentication (3.3.8 — WCAG 2.2):** Allow password managers, copy/paste, passkeys, or magic links without cognitive puzzle tests.
+| Path | Purpose |
+| --- | --- |
+| [`data/wcag-2.2.json`](./data/wcag-2.2.json) | Machine-readable WCAG 2.2 dataset |
+| [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json) | JSON Schema for the dataset |
+| [`guides/`](./guides/) | Engineering guides for the nine new WCAG 2.2 criteria |
+| [`scripts/validate.mjs`](./scripts/validate.mjs) | Zero-dependency Node.js validator |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to propose dataset or guide changes |
 
-## 4. Robust
-- [ ] **Valid semantics & ARIA (4.1.2):** Prefer native HTML (`<button>`, `<a href>`, `<input>`) over custom `<div>` widgets; keep `aria-expanded`, `aria-controls`, and roles accurate.
-- [ ] **Status messages (4.1.3):** Announce toasts, inline validation summaries, and loading states via `role="status"` or `aria-live="polite"`.
+## WCAG 2.2 scope
 
----
+WCAG 2.2 Level A and AA conformance covers **55 active success criteria: 31 Level A and 24 Level AA**.
 
-### About Practa11y
-Built by **PRACTA11Y LTD** (UK Company No. 17632303) — practical digital accessibility tools and WCAG 2.2 services.
-- LinkedIn: https://www.linkedin.com/company/practa11y/
-- Bluesky: https://bsky.app/profile/practa11y.bsky.social
-- YouTube: https://www.youtube.com/@practa11y
-- Contact: practa11y@outlook.com
+WCAG 2.1 had 30 Level A and 20 Level AA criteria. WCAG 2.2 then:
 
+- removed **4.1.1 Parsing**, which is obsolete because modern browsers and assistive technology handle the markup issues that criterion originally targeted
+- added six Level A or AA criteria: 2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7, and 3.3.8
+- added three Level AAA criteria: 2.4.12, 2.4.13, and 3.3.9
 
+This dataset includes every active Level A and Level AA criterion, plus those three new Level AAA criteria, for **58 criteria** in total. 4.1.1 is documented here and in the dataset `notes` field. It is not listed as an active criterion.
 
+The dataset is designed for engineering use alongside:
 
+- [W3C WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
+- [Microsoft Accessibility Insights](https://accessibilityinsights.io/)
+- [GOV.UK Design System](https://design-system.service.gov.uk/)
+- [Deque axe-core](https://github.com/dequelabs/axe-core)
 
+Automated checks use real axe-core rule IDs where a rule exists. Many WCAG 2.2 criteria still need keyboard, screen reader, zoom, and visual checks.
 
+## New WCAG 2.2 criteria and guides
 
+| Criterion | Level | Guide |
+| --- | --- | --- |
+| 2.4.11 Focus Not Obscured (Minimum) | AA | [Focus not obscured](./guides/2.4.11-focus-not-obscured-minimum.md) |
+| 2.4.12 Focus Not Obscured (Enhanced) | AAA | [Focus not obscured](./guides/2.4.11-focus-not-obscured-minimum.md) |
+| 2.4.13 Focus Appearance | AAA | [Focus appearance](./guides/2.4.13-focus-appearance.md) |
+| 2.5.7 Dragging Movements | AA | [Dragging movements](./guides/2.5.7-dragging-movements.md) |
+| 2.5.8 Target Size (Minimum) | AA | [Target size](./guides/2.5.8-target-size-minimum.md) |
+| 3.2.6 Consistent Help | A | [Consistent help](./guides/3.2.6-consistent-help.md) |
+| 3.3.7 Redundant Entry | A | [Redundant entry](./guides/3.3.7-redundant-entry.md) |
+| 3.3.8 Accessible Authentication (Minimum) | AA | [Accessible authentication](./guides/3.3.8-accessible-authentication.md) |
+| 3.3.9 Accessible Authentication (Enhanced) | AAA | [Accessible authentication](./guides/3.3.8-accessible-authentication.md) |
 
+The focus appearance guide also covers 2.4.7 Focus Visible, because a missing indicator fails Level AA before size and contrast can be assessed.
 
+## Dataset fields
 
+Each object in `criteria` includes:
 
+- `id`, `title`, `principle`, `guideline`, and `level`
+- `newInWcag22` for the nine criteria added in WCAG 2.2
+- `understandingUrl` pointing at the W3C Understanding document
+- `summary` written for engineers
+- `howToTest.automated`, `howToTest.axeRules`, and `howToTest.manualSteps`
+- `compliance.eaa`, `compliance.ukPsbar`, and `compliance.adaTitleII` (`true` for Level A and AA, `false` for AAA)
+- optional `guidePath` for criteria with a deep-dive guide
 
+## Validate the dataset
 
+Requires Node.js 20 or later. The validator has no package dependencies.
 
+```bash
+npm test
+```
 
+`npm test` checks that:
 
+- `data/wcag-2.2.json` conforms to `schemas/wcag-2.2.schema.json`
+- criterion IDs are unique and Understanding URLs match the official W3C slugs
+- the dataset contains 31 Level A, 24 Level AA, and 3 Level AAA criteria
+- exactly nine criteria are marked `newInWcag22: true`
+- every `guidePath` exists, and every file in `guides/` is referenced
+- internal Markdown links in `README.md`, `CONTRIBUTING.md`, and `guides/*.md` resolve
 
+GitHub Actions runs the same command on pushes to `main` and on pull requests.
 
+## Engineering checklist
 
+Use this as a review pass after the dataset and guides. It is a practical subset, not a substitute for testing every applicable success criterion.
 
+### Perceivable
 
+- [ ] **1.1.1 Non-text Content:** Informative images, icon buttons, and SVGs have an accessible name. Decorative visuals use `alt=""` or `aria-hidden="true"`.
+- [ ] **1.2.1–1.2.5 Time-based media:** Prerecorded video has captions. Audio-only media has a transcript. Visual-only information has audio description or a media alternative.
+- [ ] **1.3.1 Info and Relationships:** Headings, landmarks, lists, tables, and form labels are semantic, not visual-only.
+- [ ] **1.3.5 Identify Input Purpose:** Common personal fields use valid `autocomplete` tokens.
+- [ ] **1.4.1 Use of Color:** Information, errors, and selected states are not conveyed by colour alone.
+- [ ] **1.4.3 Contrast (Minimum):** Text contrast is at least 4.5:1, or 3:1 for large text.
+- [ ] **1.4.4 Resize Text / 1.4.10 Reflow:** Content remains usable at 200% text zoom and at a 320 CSS pixel viewport.
+- [ ] **1.4.11 Non-text Contrast:** Control boundaries, states, and meaningful graphics meet 3:1 contrast.
+- [ ] **1.4.12 Text Spacing:** Custom text spacing does not clip or hide content.
 
+### Operable
 
+- [ ] **2.1.1 Keyboard / 2.1.2 No Keyboard Trap:** Every task works with the keyboard, and focus can leave every component.
+- [ ] **2.4.1 Bypass Blocks / 2.4.2 Page Titled:** Provide a skip link and a unique, descriptive page title.
+- [ ] **2.4.3 Focus Order / 2.4.7 Focus Visible:** Focus order is logical, and every keyboard control shows a visible focus indicator.
+- [ ] **2.4.11 Focus Not Obscured (Minimum):** Sticky headers, footers, and banners do not entirely hide the focused control.
+- [ ] **2.5.3 Label in Name:** The accessible name contains the visible label text.
+- [ ] **2.5.7 Dragging Movements:** Drag-and-drop and sliders have a single-pointer alternative that does not require dragging.
+- [ ] **2.5.8 Target Size (Minimum):** Pointer targets are at least 24×24 CSS pixels, or meet a documented exception.
 
+### Understandable
 
+- [ ] **3.1.1 Language of Page:** `<html lang>` is set to a valid BCP 47 tag.
+- [ ] **3.2.6 Consistent Help:** Repeated help links, contact details, and chat launchers stay in the same relative place.
+- [ ] **3.3.1 Error Identification / 3.3.3 Error Suggestion:** Errors are in text, associated with the field, and explain how to fix the problem.
+- [ ] **3.3.2 Labels or Instructions:** Every input has a visible label, plus format or required-field instructions where needed.
+- [ ] **3.3.7 Redundant Entry:** Multi-step flows reuse information already provided.
+- [ ] **3.3.8 Accessible Authentication (Minimum):** Sign-in supports password managers and paste, and does not rely on a cognitive puzzle as the only path.
 
+### Robust
 
+- [ ] **4.1.2 Name, Role, Value:** Prefer native HTML. Custom widgets expose accurate name, role, state, and value.
+- [ ] **4.1.3 Status Messages:** Toasts, result counts, and loading states are announced with `role="status"` or an appropriate live region.
 
+## Related project
 
+See [practa11y/accessible-components](https://github.com/practa11y/accessible-components) for WCAG 2.2 tested UI patterns that implement several of these requirements.
 
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Run `npm test` before opening a pull request.
+
+## About PRACTA11Y LTD
+
+This checklist is maintained by **PRACTA11Y LTD** (UK Company No. 17632303).
+
+- Website: [https://practa11y.com](https://practa11y.com)
+- Contact: [info@practa11y.co.uk](mailto:info@practa11y.co.uk)
+- LinkedIn: [https://www.linkedin.com/company/practa11y/](https://www.linkedin.com/company/practa11y/)
+- Bluesky: [https://bsky.app/profile/practa11y.bsky.social](https://bsky.app/profile/practa11y.bsky.social)
+- YouTube: [https://www.youtube.com/@practa11y](https://www.youtube.com/@practa11y)
+
+## License
+
+[MIT](./LICENSE) © 2026 Practa11y / PRACTA11Y LTD

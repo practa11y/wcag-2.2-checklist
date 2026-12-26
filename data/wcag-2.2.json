@@ -1,0 +1,1473 @@
+{
+  "version": "1.0.0",
+  "standard": "WCAG 2.2",
+  "maintainedBy": "PRACTA11Y LTD",
+  "website": "https://practa11y.com",
+  "notes": "WCAG 2.2 Level A and AA conformance covers 55 active success criteria: 31 Level A and 24 Level AA. WCAG 2.1 had 30 Level A and 20 Level AA. WCAG 2.2 removed 4.1.1 Parsing because modern browsers and assistive technology handle markup parsing issues that the criterion originally targeted; 4.1.1 is obsolete and is not listed as an active criterion. This dataset includes every active Level A and Level AA success criterion plus the three new WCAG 2.2 Level AAA criteria: 2.4.12 Focus Not Obscured (Enhanced), 2.4.13 Focus Appearance, and 3.3.9 Accessible Authentication (Enhanced). The nine success criteria added in WCAG 2.2 are marked newInWcag22: true.",
+  "criteria": [
+    {
+      "id": "1.1.1",
+      "title": "Non-text Content",
+      "principle": "Perceivable",
+      "guideline": "1.1 Text Alternatives",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+      "summary": "Give every meaningful image, icon, chart, and control a text alternative that conveys the same purpose. Hide purely decorative visuals from assistive technology.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "image-alt",
+          "input-image-alt",
+          "object-alt",
+          "role-img-alt",
+          "svg-img-alt",
+          "aria-meter-name",
+          "aria-progressbar-name"
+        ],
+        "manualSteps": [
+          "Inspect each image, SVG, icon button, and canvas. Confirm informative graphics have an accessible name that matches their purpose.",
+          "With NVDA or VoiceOver, navigate images and controls and confirm decorative graphics are silent while informative ones are announced accurately.",
+          "For complex charts, confirm a nearby text equivalent or long description exposes the same data."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.2.1",
+      "title": "Audio-only and Video-only (Prerecorded)",
+      "principle": "Perceivable",
+      "guideline": "1.2 Time-based Media",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html",
+      "summary": "Provide a transcript for prerecorded audio-only media and a transcript or audio description for prerecorded video-only media.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Identify prerecorded audio-only clips and confirm a text transcript is available on the same page or via a clearly labelled link.",
+          "Identify prerecorded video-only clips and confirm either a transcript or an audio track describes the visual information.",
+          "Play the media with a screen reader running and confirm the alternative is reachable by keyboard and conveys the same information."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.2.2",
+      "title": "Captions (Prerecorded)",
+      "principle": "Perceivable",
+      "guideline": "1.2 Time-based Media",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html",
+      "summary": "Provide synchronised captions for prerecorded video that include dialogue, speaker identification, and meaningful non-speech audio.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "video-caption"
+        ],
+        "manualSteps": [
+          "Play each prerecorded video with captions enabled and confirm captions stay in sync with speech.",
+          "Confirm captions include speaker names where needed and important sounds such as music cues or alarms.",
+          "Turn captions on using only the keyboard and confirm the caption control has an accessible name."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.2.3",
+      "title": "Audio Description or Media Alternative (Prerecorded)",
+      "principle": "Perceivable",
+      "guideline": "1.2 Time-based Media",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded.html",
+      "summary": "For prerecorded synchronised media, provide either audio description of visual information or a full text media alternative.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Watch each prerecorded video without looking at the screen, or with audio description enabled, and confirm visual-only information is still available.",
+          "If a text media alternative is used instead, confirm it describes both the audio and the visual timeline.",
+          "Confirm the audio description track or alternative can be selected with the keyboard."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.2.4",
+      "title": "Captions (Live)",
+      "principle": "Perceivable",
+      "guideline": "1.2 Time-based Media",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/captions-live.html",
+      "summary": "Provide real-time captions for live synchronised media such as webinars, live streams, and video calls that present spoken content.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Join or play the live stream and confirm captions appear while speech is happening.",
+          "Check that captions identify speakers when more than one person is talking.",
+          "Confirm viewers can turn live captions on with the keyboard."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.2.5",
+      "title": "Audio Description (Prerecorded)",
+      "principle": "Perceivable",
+      "guideline": "1.2 Time-based Media",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html",
+      "summary": "Provide audio description for prerecorded video so visual information that is not already in the soundtrack can be heard.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Play each prerecorded video with audio description enabled and confirm important visual actions, on-screen text, and scene changes are described.",
+          "Confirm the described video still makes sense if the picture is ignored.",
+          "Confirm the audio description option is keyboard operable and labelled."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.3.1",
+      "title": "Info and Relationships",
+      "principle": "Perceivable",
+      "guideline": "1.3 Adaptable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+      "summary": "Use native HTML structure so headings, lists, tables, labels, and landmarks expose the same relationships that sighted users see.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "aria-hidden-body",
+          "aria-required-children",
+          "aria-required-parent",
+          "definition-list",
+          "dlitem",
+          "list",
+          "listitem",
+          "td-headers-attr",
+          "th-has-data-cells"
+        ],
+        "manualSteps": [
+          "Inspect headings, lists, tables, and form labels in the DOM and confirm visual structure is present in semantics, not just CSS.",
+          "With NVDA or VoiceOver, navigate by heading, list, table, and landmark and confirm the announced structure matches the visual layout.",
+          "Confirm every form control has a programmatic label associated with for/id, wrapping label, or aria-labelledby."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.3.2",
+      "title": "Meaningful Sequence",
+      "principle": "Perceivable",
+      "guideline": "1.3 Adaptable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html",
+      "summary": "Keep the DOM reading order aligned with the intended meaning. CSS visual reordering must not scramble the sequence announced to assistive technology.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Linearise the page by disabling CSS or using a screen reader's reading order and confirm the content still makes sense.",
+          "Tab through the page and confirm focus order follows a meaningful sequence.",
+          "Check flexbox or grid order, absolute positioning, and off-screen content for sequences that diverge from the DOM."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.3.3",
+      "title": "Sensory Characteristics",
+      "principle": "Perceivable",
+      "guideline": "1.3 Adaptable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html",
+      "summary": "Do not rely only on shape, colour, size, visual location, orientation, or sound to give instructions.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Search the UI copy for instructions such as 'click the round button on the right' or 'the red field' and confirm a non-sensory identifier is also present.",
+          "With CSS disabled or in a screen reader, confirm users can still identify the referenced control from text."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.3.4",
+      "title": "Orientation",
+      "principle": "Perceivable",
+      "guideline": "1.3 Adaptable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/orientation.html",
+      "summary": "Do not lock content to portrait or landscape unless a specific orientation is essential.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "css-orientation-lock"
+        ],
+        "manualSteps": [
+          "Open the page on a phone or in device emulation and rotate between portrait and landscape.",
+          "Confirm content reflows and remains operable in both orientations unless the task is essential, such as a piano keyboard or cheque deposit."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.3.5",
+      "title": "Identify Input Purpose",
+      "principle": "Perceivable",
+      "guideline": "1.3 Adaptable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html",
+      "summary": "Mark common personal input fields with the correct autocomplete token so browsers and assistive technology can identify their purpose.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "autocomplete-valid"
+        ],
+        "manualSteps": [
+          "Inspect name, email, username, telephone, address, and payment fields and confirm they use valid autocomplete values such as email or given-name.",
+          "Confirm autocomplete tokens match the field purpose and are not used on unrelated inputs."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.1",
+      "title": "Use of Color",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+      "summary": "Do not use colour as the only way to convey information, indicate an action, prompt a response, or distinguish a visual element.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "link-in-text-block"
+        ],
+        "manualSteps": [
+          "View the page in greyscale and confirm required fields, errors, selected states, and chart series remain distinguishable.",
+          "Confirm links in body text are underlined or otherwise distinct without relying only on colour.",
+          "Confirm status messages include text or icons, not colour alone."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.2",
+      "title": "Audio Control",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html",
+      "summary": "If audio plays automatically for more than three seconds, provide a way to pause, stop, or independently control the volume.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "no-autoplay-audio"
+        ],
+        "manualSteps": [
+          "Load the page and note any audio that starts automatically.",
+          "If autoplay lasts more than three seconds, confirm a keyboard-operable pause, stop, or volume control is available near the start of the page."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.3",
+      "title": "Contrast (Minimum)",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "summary": "Text and images of text need at least 4.5:1 contrast, or 3:1 for large text. Incidental and inactive UI text is exempt.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "color-contrast"
+        ],
+        "manualSteps": [
+          "Measure body text, placeholder text that is required to understand the field, and text on buttons against their backgrounds.",
+          "Confirm normal text is at least 4.5:1 and large text (18pt or 14pt bold) is at least 3:1.",
+          "Check text over images, gradients, and sticky translucent headers at the actual rendered colours."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.4",
+      "title": "Resize Text",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+      "summary": "Users must be able to resize text up to 200 percent without loss of content or functionality, except for captions and images of text.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "meta-viewport"
+        ],
+        "manualSteps": [
+          "Set browser zoom to 200 percent and confirm all text remains visible and usable.",
+          "Confirm the viewport meta tag does not disable user scaling.",
+          "Check that sticky headers, dialogs, and overflow containers do not clip enlarged text."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.5",
+      "title": "Images of Text",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html",
+      "summary": "Use real text instead of images of text, except for logos or cases where a particular presentation is essential.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Identify headings, buttons, and body copy rendered as images and confirm they can be replaced with real text.",
+          "For remaining images of text, confirm customisation such as zoom still leaves the information readable, or that the image is a logo."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.10",
+      "title": "Reflow",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "summary": "Content must reflow to a 320 CSS pixel wide viewport without two-dimensional scrolling, except for parts that require two-dimensional layout such as maps or data tables.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Set the viewport to 320 CSS pixels wide, or zoom a 1280px window to 400 percent, and scroll the page.",
+          "Confirm reading and operating the page does not require horizontal scrolling, except for exempt content such as data tables, maps, or video.",
+          "Confirm sticky toolbars and dialogs still leave content reachable."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.11",
+      "title": "Non-text Contrast",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "summary": "UI component boundaries, states, and meaningful graphics need at least 3:1 contrast against adjacent colours.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Measure input borders, checkbox and radio outlines, button edges, and focus indicators against adjacent backgrounds and confirm at least 3:1 contrast.",
+          "Measure icons and chart graphics that are required to understand the content.",
+          "Check hover, selected, and disabled-adjacent states that users must perceive to operate the UI."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.12",
+      "title": "Text Spacing",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+      "summary": "No loss of content or functionality may occur when users override line height, letter spacing, word spacing, and paragraph spacing to the WCAG metrics.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "avoid-inline-spacing"
+        ],
+        "manualSteps": [
+          "Apply a text-spacing bookmarklet that sets line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, and paragraph spacing 2em.",
+          "Confirm text is not clipped, overlapping, or hidden, and that controls remain operable."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "1.4.13",
+      "title": "Content on Hover or Focus",
+      "principle": "Perceivable",
+      "guideline": "1.4 Distinguishable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html",
+      "summary": "Additional content that appears on hover or focus must be dismissible, hoverable, and persistent until dismissed or no longer relevant.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Trigger tooltips, menus, and popovers with hover and with keyboard focus.",
+          "Confirm the extra content stays visible when the pointer moves onto it, can be dismissed with Escape without moving focus, and remains until dismissed or invalid."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.1.1",
+      "title": "Keyboard",
+      "principle": "Operable",
+      "guideline": "2.1 Keyboard Accessible",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+      "summary": "All functionality must be operable through a keyboard without requiring specific timings, except path-dependent input such as freehand drawing.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "frame-focusable-content",
+          "scrollable-region-focusable",
+          "server-side-image-map"
+        ],
+        "manualSteps": [
+          "Unplug the mouse and complete every task using Tab, Shift+Tab, Enter, Space, arrow keys, and Escape.",
+          "Confirm custom widgets expose the expected keyboard pattern, such as arrows in a listbox or menu.",
+          "Confirm drag-only, hover-only, and pointer-only features have a keyboard equivalent."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.1.2",
+      "title": "No Keyboard Trap",
+      "principle": "Operable",
+      "guideline": "2.1 Keyboard Accessible",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html",
+      "summary": "Keyboard users must be able to move focus away from every component using only the keyboard. If a non-standard exit is required, the page must explain it.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Tab into dialogs, embedded widgets, iframes, and rich text editors and confirm focus can leave using Tab, Shift+Tab, or Escape.",
+          "If a widget uses a custom exit key, confirm visible instructions explain how to leave."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.1.4",
+      "title": "Character Key Shortcuts",
+      "principle": "Operable",
+      "guideline": "2.1 Keyboard Accessible",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html",
+      "summary": "If a shortcut uses only a letter, punctuation, number, or symbol, users must be able to turn it off, remap it, or limit it to focused components.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Identify single-character shortcuts such as j/k navigation or ? for help.",
+          "Confirm users can disable or remap those shortcuts, or that they only work when the relevant component has focus.",
+          "Dictate or type into a form with a screen reader and confirm character shortcuts do not fire unexpectedly."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.2.1",
+      "title": "Timing Adjustable",
+      "principle": "Operable",
+      "guideline": "2.2 Enough Time",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+      "summary": "If a time limit exists, users must be able to turn it off, adjust it, or extend it, unless the limit is real-time, essential, or longer than 20 hours.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "meta-refresh"
+        ],
+        "manualSteps": [
+          "Identify session timeouts, auto-advancing carousels with time limits, and checkout timers.",
+          "Confirm the user is warned before expiry and can extend the time with a simple action, unless an exception applies.",
+          "Confirm meta refresh does not reload or redirect the page after a delay."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.2.2",
+      "title": "Pause, Stop, Hide",
+      "principle": "Operable",
+      "guideline": "2.2 Enough Time",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "summary": "Moving, blinking, scrolling, or auto-updating content that starts automatically and lasts more than five seconds must be pausable, stoppable, or hideable.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "blink",
+          "marquee"
+        ],
+        "manualSteps": [
+          "Identify carousels, tickers, auto-playing animation, and live-updating regions.",
+          "Confirm a keyboard-operable control can pause, stop, or hide the motion or updates.",
+          "Confirm blink and marquee elements are not used."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.3.1",
+      "title": "Three Flashes or Below Threshold",
+      "principle": "Operable",
+      "guideline": "2.3 Seizures and Physical Reactions",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+      "summary": "Pages must not contain anything that flashes more than three times in any one-second period, unless the flash is below the general and red flash thresholds.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Review video, animation, and canvas effects for flashing.",
+          "If flashing occurs, measure flash frequency and area against the general flash and red flash thresholds, or remove the effect."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.4.1",
+      "title": "Bypass Blocks",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html",
+      "summary": "Provide a mechanism to skip repeated blocks such as navigation, typically a skip link, landmarks, or headings.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "bypass"
+        ],
+        "manualSteps": [
+          "Load the page and press Tab. Confirm a visible skip link appears and moves focus to main content.",
+          "With NVDA or VoiceOver, confirm header, nav, main, and footer landmarks can be used to jump past repeated content."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.4.2",
+      "title": "Page Titled",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html",
+      "summary": "Each page or view needs a title that describes its topic or purpose.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "document-title"
+        ],
+        "manualSteps": [
+          "Check the document title on each route, including client-side navigations in a single-page app.",
+          "Confirm titles are unique enough to distinguish pages, for example 'Checkout – Example Shop'."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.4.3",
+      "title": "Focus Order",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html",
+      "summary": "If navigation sequence affects meaning or operation, focusable components must receive focus in an order that preserves meaning and operability.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Tab through the page and confirm focus order follows the visual and logical reading order.",
+          "Open dialogs, menus, and off-canvas panels and confirm focus moves into them and returns to the trigger on close.",
+          "Confirm positive tabindex values are not used to force an unnatural order."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.4.4",
+      "title": "Link Purpose (In Context)",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+      "summary": "The purpose of each link must be determinable from the link text alone or from the link text together with its programmatically determined context.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "link-name",
+          "area-alt"
+        ],
+        "manualSteps": [
+          "List links with a screen reader and confirm each name, with its context, explains the destination.",
+          "Replace vague names such as 'click here' or 'read more' unless surrounding context is programmatically associated."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.4.5",
+      "title": "Multiple Ways",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html",
+      "summary": "Provide more than one way to locate a page within a set of pages, except where the page is a step in a process.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Confirm users can reach pages through at least two of: navigation, search, sitemap, or related links.",
+          "Confirm checkout or wizard steps are treated as a process and are not required to provide multiple ways."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.4.6",
+      "title": "Headings and Labels",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+      "summary": "Headings and labels must describe topic or purpose.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Review every heading and form label and confirm it describes the section or control.",
+          "With a screen reader, navigate by heading and form field and confirm the announced names are specific enough to act on."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.4.7",
+      "title": "Focus Visible",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+      "summary": "Any keyboard-operable interface must have a visible keyboard focus indicator.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Tab through every interactive control and confirm a visible focus indicator appears.",
+          "Confirm outline: none or outline: 0 is not used without a replacement :focus-visible style.",
+          "Check custom widgets, icon buttons, and skip links, including in Windows High Contrast / forced-colors mode."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      },
+      "guidePath": "guides/2.4.13-focus-appearance.md"
+    },
+    {
+      "id": "2.4.11",
+      "title": "Focus Not Obscured (Minimum)",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "AA",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+      "summary": "When a component receives keyboard focus, author-created content such as sticky headers, footers, or cookie banners must not entirely hide it.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Tab through the page with sticky headers, footers, chat widgets, and cookie banners present.",
+          "Confirm the focused control is at least partially visible and not fully covered by author-created content.",
+          "Repeat at 200 percent zoom and at a 320 CSS pixel wide viewport."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      },
+      "guidePath": "guides/2.4.11-focus-not-obscured-minimum.md"
+    },
+    {
+      "id": "2.4.12",
+      "title": "Focus Not Obscured (Enhanced)",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "AAA",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html",
+      "summary": "When a component receives keyboard focus, no part of it may be hidden by author-created content.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Tab through the page and confirm the entire focused component, including its focus indicator, remains fully visible.",
+          "Check sticky headers and footers at desktop and mobile breakpoints and at 200 percent zoom."
+        ]
+      },
+      "compliance": {
+        "eaa": false,
+        "ukPsbar": false,
+        "adaTitleII": false
+      },
+      "guidePath": "guides/2.4.11-focus-not-obscured-minimum.md"
+    },
+    {
+      "id": "2.4.13",
+      "title": "Focus Appearance",
+      "principle": "Operable",
+      "guideline": "2.4 Navigable",
+      "level": "AAA",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+      "summary": "Keyboard focus indicators must meet minimum size and contrast: at least a 2 CSS pixel perimeter equivalent, with 3:1 contrast between focused and unfocused pixels.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Tab to each control and measure the focus indicator area against a 2 CSS pixel perimeter of the unfocused component.",
+          "Measure contrast of the indicator against the unfocused state and confirm at least 3:1.",
+          "Repeat in Windows High Contrast / forced-colors mode."
+        ]
+      },
+      "compliance": {
+        "eaa": false,
+        "ukPsbar": false,
+        "adaTitleII": false
+      },
+      "guidePath": "guides/2.4.13-focus-appearance.md"
+    },
+    {
+      "id": "2.5.1",
+      "title": "Pointer Gestures",
+      "principle": "Operable",
+      "guideline": "2.5 Input Modalities",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html",
+      "summary": "Functionality that uses multipoint or path-based gestures must also work with a single pointer without a path-based gesture, unless the gesture is essential.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Identify pinch-zoom, two-finger swipe, and path-based gestures.",
+          "Confirm the same action can be completed with a single tap or click, such as plus/minus buttons instead of pinch."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.5.2",
+      "title": "Pointer Cancellation",
+      "principle": "Operable",
+      "guideline": "2.5 Input Modalities",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html",
+      "summary": "For single-pointer actions, complete the action on the up-event, allow abort or undo, or make down-event activation essential.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Press down on buttons and links, move the pointer off the target, and release. Confirm the action does not complete.",
+          "Confirm destructive actions can be aborted or undone if they fire on pointer down."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.5.3",
+      "title": "Label in Name",
+      "principle": "Operable",
+      "guideline": "2.5 Input Modalities",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+      "summary": "For controls with visible text labels, the accessible name must contain that visible text so speech-input users can activate the control by speaking it.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "label-content-name-mismatch"
+        ],
+        "manualSteps": [
+          "Compare each control's visible label with its accessible name from the accessibility tree.",
+          "Confirm aria-label or aria-labelledby does not replace the visible words with different wording.",
+          "If speech recognition is available, activate controls by speaking the visible label."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.5.4",
+      "title": "Motion Actuation",
+      "principle": "Operable",
+      "guideline": "2.5 Input Modalities",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html",
+      "summary": "Functionality operated by device or user motion must also work with UI components, and motion actuation must be disableable unless the motion is essential.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Identify shake-to-undo, tilt, or device-motion features.",
+          "Confirm the same function is available from a button or other UI control.",
+          "Confirm motion actuation can be turned off in settings unless the motion is essential."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "2.5.7",
+      "title": "Dragging Movements",
+      "principle": "Operable",
+      "guideline": "2.5 Input Modalities",
+      "level": "AA",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+      "summary": "Any action that uses dragging must also be achievable with a single pointer without dragging, unless dragging is essential.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Identify drag-and-drop lists, kanban boards, sliders, and map pans.",
+          "Complete the same task with click, tap, or keyboard alternatives such as Move up / Move down buttons.",
+          "Confirm the alternative does not require a dragging movement."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      },
+      "guidePath": "guides/2.5.7-dragging-movements.md"
+    },
+    {
+      "id": "2.5.8",
+      "title": "Target Size (Minimum)",
+      "principle": "Operable",
+      "guideline": "2.5 Input Modalities",
+      "level": "AA",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "summary": "Pointer targets must be at least 24 by 24 CSS pixels, or have enough spacing that a 24 CSS pixel circle centred on the target does not intersect another target.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "target-size"
+        ],
+        "manualSteps": [
+          "Measure icon buttons, pagination links, and close controls. Confirm each is at least 24 by 24 CSS pixels or meets the spacing exception.",
+          "Enable the axe-core target-size rule, which is disabled by default, and review failures and spacing exceptions.",
+          "Check inline text links, which may use the inline exception, separately from compact toolbar buttons."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      },
+      "guidePath": "guides/2.5.8-target-size-minimum.md"
+    },
+    {
+      "id": "3.1.1",
+      "title": "Language of Page",
+      "principle": "Understandable",
+      "guideline": "3.1 Readable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html",
+      "summary": "Set the default human language of each page with a valid lang attribute on the html element.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "html-has-lang",
+          "html-lang-valid",
+          "html-xml-lang-mismatch"
+        ],
+        "manualSteps": [
+          "Inspect the html element and confirm lang is present and is a valid BCP 47 tag such as en or en-GB.",
+          "With NVDA or VoiceOver, confirm the page is announced in the expected language voice."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.1.2",
+      "title": "Language of Parts",
+      "principle": "Understandable",
+      "guideline": "3.1 Readable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html",
+      "summary": "Mark phrases or passages in a different language with a lang attribute, except for proper names, technical terms, and words of indeterminate language.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "valid-lang"
+        ],
+        "manualSteps": [
+          "Find quotations or UI strings in another language and confirm they have a lang attribute.",
+          "Confirm lang values are valid and match the language of the passage."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.2.1",
+      "title": "On Focus",
+      "principle": "Understandable",
+      "guideline": "3.2 Predictable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/on-focus.html",
+      "summary": "Moving keyboard focus to a component must not automatically cause a change of context such as submitting a form or opening a new window.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Tab through the page and confirm focus alone does not submit forms, navigate, or open dialogs.",
+          "Confirm menus that open on focus do not also change the current page or move focus unexpectedly."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.2.2",
+      "title": "On Input",
+      "principle": "Understandable",
+      "guideline": "3.2 Predictable",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/on-input.html",
+      "summary": "Changing a form control must not automatically cause a change of context unless the user has been advised beforehand.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Change select menus, radio buttons, and checkboxes and confirm the page does not navigate or submit unless the user was told in advance.",
+          "Confirm filter controls that update results do so without unexpected focus loss or page reload."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.2.3",
+      "title": "Consistent Navigation",
+      "principle": "Understandable",
+      "guideline": "3.2 Predictable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html",
+      "summary": "Navigational mechanisms repeated across a set of pages must occur in the same relative order unless the user initiates a change.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Compare primary navigation, footer links, and in-page section navigation across several pages.",
+          "Confirm repeated items keep the same relative order in the DOM and visually at the same breakpoint."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.2.4",
+      "title": "Consistent Identification",
+      "principle": "Understandable",
+      "guideline": "3.2 Predictable",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html",
+      "summary": "Components with the same functionality within a set of pages must be identified consistently.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Compare search buttons, icon labels, and repeated controls across pages.",
+          "Confirm the same function uses the same accessible name, icon meaning, and labelling pattern."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.2.6",
+      "title": "Consistent Help",
+      "principle": "Understandable",
+      "guideline": "3.2 Predictable",
+      "level": "A",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html",
+      "summary": "If help mechanisms such as contact details, chat, or self-help links are repeated across pages, they must appear in the same relative order.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Identify help links, contact details, chat launchers, and FAQ links that appear on multiple pages.",
+          "Confirm those mechanisms keep the same relative DOM order and visual placement across pages at the same breakpoint."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      },
+      "guidePath": "guides/3.2.6-consistent-help.md"
+    },
+    {
+      "id": "3.3.1",
+      "title": "Error Identification",
+      "principle": "Understandable",
+      "guideline": "3.3 Input Assistance",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+      "summary": "If an input error is detected automatically, identify the item in error and describe the error in text.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Submit forms with missing and invalid values.",
+          "Confirm each error is described in text, not colour alone, and is associated with the field using aria-describedby or equivalent.",
+          "With NVDA or VoiceOver, focus the invalid field and confirm the error is announced."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.3.2",
+      "title": "Labels or Instructions",
+      "principle": "Understandable",
+      "guideline": "3.3 Input Assistance",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html",
+      "summary": "Provide labels or instructions when content requires user input, including required fields and expected formats.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "form-field-multiple-labels"
+        ],
+        "manualSteps": [
+          "Confirm every input has a visible label and that required fields and format hints are available before submission.",
+          "Confirm placeholder text is not the only label.",
+          "With a screen reader, tab to each field and confirm the label and instructions are announced."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.3.3",
+      "title": "Error Suggestion",
+      "principle": "Understandable",
+      "guideline": "3.3 Input Assistance",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html",
+      "summary": "If an input error is detected and suggestions are known, provide the suggestion unless it would jeopardise security or purpose.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Enter invalid emails, dates, and constrained values.",
+          "Confirm the error message tells the user how to fix the problem, for example 'Enter a date as DD/MM/YYYY'."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.3.4",
+      "title": "Error Prevention (Legal, Financial, Data)",
+      "principle": "Understandable",
+      "guideline": "3.3 Input Assistance",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+      "summary": "For legal commitments, financial transactions, and user-controllable data changes, submissions must be reversible, checked, or confirmed.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Complete a checkout, account deletion, or legal agreement flow.",
+          "Confirm the user can review and correct data before final submission, reverse the action, or both."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "3.3.7",
+      "title": "Redundant Entry",
+      "principle": "Understandable",
+      "guideline": "3.3 Input Assistance",
+      "level": "A",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html",
+      "summary": "Information previously entered in the same process must be auto-populated or available to select, unless re-entry is essential, required for security, or the earlier value is no longer valid.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Complete a multi-step form and confirm later steps reuse name, email, address, and similar values already provided.",
+          "Confirm billing address can be copied from shipping address with a checkbox or equivalent.",
+          "Confirm autocomplete tokens support reuse without forcing users to retype."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      },
+      "guidePath": "guides/3.3.7-redundant-entry.md"
+    },
+    {
+      "id": "3.3.8",
+      "title": "Accessible Authentication (Minimum)",
+      "principle": "Understandable",
+      "guideline": "3.3 Input Assistance",
+      "level": "AA",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+      "summary": "Authentication must not require a cognitive function test such as remembering or transcribing a password unless an alternative method or assistive mechanism is available.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Sign in and confirm password managers can fill credentials and paste is not blocked.",
+          "Confirm CAPTCHA or puzzle steps offer an alternative that does not rely on a cognitive function test, or a mechanism such as copy-paste or password-manager support.",
+          "Confirm one-time codes can be pasted."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      },
+      "guidePath": "guides/3.3.8-accessible-authentication.md"
+    },
+    {
+      "id": "3.3.9",
+      "title": "Accessible Authentication (Enhanced)",
+      "principle": "Understandable",
+      "guideline": "3.3 Input Assistance",
+      "level": "AAA",
+      "newInWcag22": true,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-enhanced.html",
+      "summary": "Authentication must not require a cognitive function test unless an alternative method or assistive mechanism is available. Object recognition and personal-content exceptions from 3.3.8 do not apply.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Review every authentication step, including CAPTCHA, and confirm none requires object recognition or identifying user-supplied images unless an alternative or mechanism is provided.",
+          "Confirm passkeys, magic links, or password-manager-friendly sign-in are available."
+        ]
+      },
+      "compliance": {
+        "eaa": false,
+        "ukPsbar": false,
+        "adaTitleII": false
+      },
+      "guidePath": "guides/3.3.8-accessible-authentication.md"
+    },
+    {
+      "id": "4.1.2",
+      "title": "Name, Role, Value",
+      "principle": "Robust",
+      "guideline": "4.1 Compatible",
+      "level": "A",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+      "summary": "Every user interface component must expose a name and role, and states and values must be programmatically determinable and settable by assistive technology.",
+      "howToTest": {
+        "automated": true,
+        "axeRules": [
+          "aria-allowed-attr",
+          "aria-braille-equivalent",
+          "aria-command-name",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-body",
+          "aria-hidden-focus",
+          "aria-input-field-name",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-roles",
+          "aria-tab-name",
+          "aria-toggle-field-name",
+          "aria-tooltip-name",
+          "aria-valid-attr",
+          "aria-valid-attr-value",
+          "button-name",
+          "duplicate-id-aria",
+          "frame-title",
+          "frame-title-unique",
+          "input-button-name",
+          "label",
+          "link-name",
+          "nested-interactive",
+          "select-name",
+          "summary-name"
+        ],
+        "manualSteps": [
+          "Prefer native HTML controls. For custom widgets, inspect the accessibility tree for correct name, role, and state.",
+          "Toggle expand/collapse, selected, checked, and invalid states and confirm ARIA values update.",
+          "With NVDA or VoiceOver, operate each custom widget and confirm name, role, and state are announced."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    },
+    {
+      "id": "4.1.3",
+      "title": "Status Messages",
+      "principle": "Robust",
+      "guideline": "4.1 Compatible",
+      "level": "AA",
+      "newInWcag22": false,
+      "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "summary": "Status messages must be programmatically determinable through role or properties so assistive technology can announce them without receiving focus.",
+      "howToTest": {
+        "automated": false,
+        "axeRules": [],
+        "manualSteps": [
+          "Trigger toasts, inline save confirmations, search result counts, and loading messages.",
+          "Confirm they use role=\"status\", role=\"alert\", or an appropriate aria-live region.",
+          "With NVDA or VoiceOver, confirm the message is announced without moving keyboard focus."
+        ]
+      },
+      "compliance": {
+        "eaa": true,
+        "ukPsbar": true,
+        "adaTitleII": true
+      }
+    }
+  ]
+}
