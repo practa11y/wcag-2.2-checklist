@@ -6,13 +6,17 @@ Thank you for helping improve the WCAG 2.2 engineering checklist. This project i
 
 1. Fork and clone the repository.
 2. Use Node.js 20 or later.
-3. Run the validator:
+3. Install dependencies and run the checks:
 
 ```bash
+npm ci
+npx playwright install --with-deps chromium
 npm test
+npm run typecheck
+npm run test:recipes
 ```
 
-The validator has no package dependencies. It checks the dataset against [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json), confirms guide files exist, and resolves internal Markdown links.
+`npm test` checks the dataset against [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json), confirms guide, recipe, and test files exist, and resolves internal Markdown links.
 
 ## What to change
 
@@ -21,12 +25,14 @@ The validator has no package dependencies. It checks the dataset against [`schem
 - Do not add 4.1.1 Parsing as an active criterion. It is obsolete and removed in WCAG 2.2.
 - Keep the nine WCAG 2.2 additions marked `newInWcag22: true`: 2.4.11, 2.4.12, 2.4.13, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8, and 3.3.9.
 - Update the matching file in [`guides/`](./guides/) when engineering advice for a new WCAG 2.2 criterion changes.
-- Use real axe-core rule IDs only. If a criterion cannot be automated reliably, set `howToTest.automated` to `false` and leave `axeRules` empty or limited to rules that actually apply.
+- Keep recipes in [`recipes/`](./recipes/) honest about what they can automate. Pair each recipe with fixtures and a Playwright test that passes on the accessible page and fails on the inaccessible page.
+- Update [`manual/`](./manual/) only with key commands taken from vendor documentation.
+- Use real axe-core rule IDs only. If a criterion cannot be automated reliably, set `howToTest.automated` to `false` and leave `axeRules` empty or limited to rules that actually apply. Verify axe tags against the installed axe-core version.
 
 ## Pull requests
 
 - Describe the user impact and the WCAG 2.2 success criteria involved.
-- Confirm that `npm test` exits 0.
+- Confirm that `npm test`, `npm run typecheck`, and `npm run test:recipes` exit 0.
 - Keep summaries and manual steps concrete enough for a keyboard and screen reader review.
 - Do not claim WCAG conformance for a product based only on this checklist.
 

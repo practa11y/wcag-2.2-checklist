@@ -15,5 +15,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
       - name: Validate dataset, schema, guides, and links
         run: npm test
+      - name: Typecheck recipes and tests
+        run: npm run typecheck
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run recipe tests
+        run: npm run test:recipes

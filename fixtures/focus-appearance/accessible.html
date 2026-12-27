@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Focus appearance accessible fixture</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+    <style>
+      .button {
+        background: #1d4ed8;
+        color: #fff;
+        border: 2px solid #1d4ed8;
+        padding: 0.5rem 0.9rem;
+        min-height: 2.75rem;
+      }
+
+      .button:focus-visible,
+      .text-link:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #0b1f33;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Save changes</h1>
+      <p><a class="text-link" id="account" href="/focus-appearance/accessible.html">Account settings</a></p>
+      <label for="nickname">Nickname <input id="nickname" name="nickname" /></label>
+      <p><button class="button" type="button" id="save">Save changes</button></p>
+    </main>
+  </body>
+</html>

@@ -102,6 +102,16 @@
         "guidePath": {
           "type": "string",
           "pattern": "^guides/[a-z0-9.-]+\\.md$"
+        },
+        "recipePath": {
+          "type": "string",
+          "pattern": "^recipes/[a-z0-9.-]+\\.ts$",
+          "description": "Optional Playwright recipe that supports testing this criterion. A recipe is not a conformance proof."
+        },
+        "testPath": {
+          "type": "string",
+          "pattern": "^tests/[a-z0-9.-]+\\.spec\\.ts$",
+          "description": "Optional Playwright test that exercises the matching recipe against paired fixtures."
         }
       }
     },

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Focus appearance inaccessible fixture</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+    <style>
+      :focus,
+      :focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
+
+      .button {
+        background: #1d4ed8;
+        color: #fff;
+        border: 0;
+        padding: 0.5rem 0.9rem;
+        min-height: 2.75rem;
+      }
+
+      a,
+      input,
+      button {
+        box-shadow: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Save changes</h1>
+      <p><a id="account" href="/focus-appearance/inaccessible.html">Account settings</a></p>
+      <label for="nickname">Nickname <input id="nickname" name="nickname" /></label>
+      <p><button class="button" type="button" id="save">Save changes</button></p>
+    </main>
+  </body>
+</html>

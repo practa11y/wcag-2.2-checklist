@@ -1,6 +1,6 @@
 # WCAG 2.2 Engineering Checklist and Dataset
 
-Maintained by **PRACTA11Y LTD**. This repository is a developer-ready WCAG 2.2 checklist: a machine-readable dataset, a JSON Schema, deep-dive guides for the new WCAG 2.2 success criteria, and a zero-dependency validator.
+Maintained by **PRACTA11Y LTD**. This repository is a developer-ready WCAG 2.2 checklist: a machine-readable dataset, a JSON Schema, deep-dive guides for the new WCAG 2.2 success criteria, Playwright testing recipes, screen reader checklists, and a validator.
 
 Use it to review web applications against WCAG 2.2, feed criterion metadata into engineering tools, and test the nine success criteria added in WCAG 2.2.
 
@@ -11,8 +11,12 @@ Use it to review web applications against WCAG 2.2, feed criterion metadata into
 | [`data/wcag-2.2.json`](./data/wcag-2.2.json) | Machine-readable WCAG 2.2 dataset |
 | [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json) | JSON Schema for the dataset |
 | [`guides/`](./guides/) | Engineering guides for the nine new WCAG 2.2 criteria |
-| [`scripts/validate.mjs`](./scripts/validate.mjs) | Zero-dependency Node.js validator |
-| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to propose dataset or guide changes |
+| [`scripts/validate.mjs`](./scripts/validate.mjs) | Node.js validator for the dataset, schema, guides, and links |
+| [`recipes/`](./recipes/) | Importable Playwright helpers for axe scans and WCAG 2.2 checks that axe-core does not fully cover |
+| [`fixtures/`](./fixtures/) | Paired accessible and inaccessible HTML pages for each recipe |
+| [`tests/`](./tests/) | Playwright tests that prove each recipe on those fixtures |
+| [`manual/`](./manual/) | Screen reader verification checklists for NVDA, JAWS, VoiceOver, and TalkBack |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to propose dataset, guide, or recipe changes |
 
 ## WCAG 2.2 scope
 
@@ -62,10 +66,11 @@ Each object in `criteria` includes:
 - `howToTest.automated`, `howToTest.axeRules`, and `howToTest.manualSteps`
 - `compliance.eaa`, `compliance.ukPsbar`, and `compliance.adaTitleII` (`true` for Level A and AA, `false` for AAA)
 - optional `guidePath` for criteria with a deep-dive guide
+- optional `recipePath` and `testPath` for criteria with a Playwright recipe and fixture test
 
 ## Validate the dataset
 
-Requires Node.js 20 or later. The validator has no package dependencies.
+Requires Node.js 20 or later.
 
 ```bash
 npm test
@@ -78,9 +83,79 @@ npm test
 - the dataset contains 31 Level A, 24 Level AA, and 3 Level AAA criteria
 - exactly nine criteria are marked `newInWcag22: true`
 - every `guidePath` exists, and every file in `guides/` is referenced
-- internal Markdown links in `README.md`, `CONTRIBUTING.md`, and `guides/*.md` resolve
+- every `recipePath` and `testPath` exists when present
+- internal Markdown links in `README.md`, `CONTRIBUTING.md`, `guides/*.md`, and `manual/*.md` resolve
 
-GitHub Actions runs the same command on pushes to `main` and on pull requests.
+## Automated and manual testing recipes
+
+axe-core does not fully cover most success criteria added in WCAG 2.2. In axe-core 4.14.1, the only WCAG 2.2 rule is `target-size`, tagged `wcag22aa` and `wcag258`. That rule is disabled by default. There is no axe-core rule for focus not obscured, focus appearance, dragging movements, redundant entry, or accessible authentication.
+
+The recipes in [`recipes/`](./recipes/) fill those gaps with Playwright helpers. They are engineering checks, not a conformance claim. Pair them with the guides and the [screen reader checklists](./manual/README.md).
+
+| Recipe | Criterion | What it checks |
+| --- | --- | --- |
+| [`recipes/axe-scan.ts`](./recipes/axe-scan.ts) | WCAG 2.0 / 2.1 / 2.2 A and AA | Runs `@axe-core/playwright` with tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, and `wcag22aa`, and prints readable violations |
+| [`recipes/target-size.ts`](./recipes/target-size.ts) | 2.5.8 | Measures pointer targets against 24×24 CSS px and the 24 CSS px spacing exception. Inline and essential exceptions are manual review |
+| [`recipes/focus-not-obscured.ts`](./recipes/focus-not-obscured.ts) | 2.4.11 | Tabs through the page and flags a focused component that is entirely hidden, using `elementsFromPoint` sampling |
+| [`recipes/focus-appearance.ts`](./recipes/focus-appearance.ts) | 2.4.7 support, 2.4.13 heuristic | Compares focused and unfocused computed styles to flag missing focus indicators. Does not measure 2.4.13 area or contrast |
+| [`recipes/accessible-auth.ts`](./recipes/accessible-auth.ts) | 3.3.8 | Dispatches paste on password and one-time-code fields and checks `current-password`, `new-password`, and `one-time-code` |
+| [`recipes/redundant-entry.ts`](./recipes/redundant-entry.ts) | 3.3.7 support | Flags personal-data fields that lack autocomplete tokens. Process reuse still needs a manual walkthrough |
+| [`recipes/dragging.ts`](./recipes/dragging.ts) | 2.5.7 support | Finds `draggable="true"` elements and nearby Move / increment controls. Confirming the alternative works is a manual check |
+
+### Run the recipes
+
+```bash
+npm ci
+npx playwright install --with-deps chromium
+npm test
+npm run typecheck
+npm run test:recipes
+```
+
+`npm run test:all` runs the validator, typecheck, and Playwright tests together.
+
+### Usage snippet
+
+```ts
+import { test, expect } from "@playwright/test";
+import {
+  scanWcagAa,
+  checkTargetSize,
+  checkFocusNotObscured,
+  checkAccessibleAuthentication,
+} from "./recipes/index";
+
+test("checkout meets automated WCAG 2.2 recipe checks", async ({ page }) => {
+  await page.goto("/checkout");
+
+  const axe = await scanWcagAa(page);
+  expect(axe.passed, axe.summary).toBeTruthy();
+
+  const targetSize = await checkTargetSize(page);
+  expect(targetSize.passed, JSON.stringify(targetSize.findings, null, 2)).toBeTruthy();
+
+  const focus = await checkFocusNotObscured(page);
+  expect(focus.passed).toBeTruthy();
+
+  const auth = await checkAccessibleAuthentication(page);
+  expect(auth.passed).toBeTruthy();
+});
+```
+
+Each recipe returns findings with `pass`, `fail`, or `manual-review`. A result is `passed` only when no finding is `fail`. Manual-review items still need a person.
+
+### Limitations
+
+- Automated checks cannot prove WCAG conformance. GOV.UK and Playwright both treat axe as a partial check that must be paired with manual testing.
+- `scanWcagAa` includes `wcag22aa` so `target-size` runs. A default axe scan without that tag does not run `target-size` in axe-core 4.14.1.
+- Target size uses bounding boxes. Inline, equivalent, user-agent, and essential exceptions need review.
+- Focus not obscured samples points on the focused component. Partial coverage can pass 2.4.11 and still fail 2.4.12. Overlays with `pointer-events: none` are not detected.
+- Focus appearance is a 2.4.7 heuristic. 2.4.13 still needs indicator area and 3:1 contrast measurement.
+- Accessible authentication checks paste cancellation and autocomplete tokens. CAPTCHA alternatives and password-manager filling still need a manual sign-in.
+- Redundant entry and dragging helpers catch missing autocomplete tokens or missing Move buttons. They do not complete the WCAG evaluation.
+- Repeat keyboard checks at 200% zoom and at a 320 CSS pixel viewport.
+
+GitHub Actions installs dependencies, runs the validator and typecheck, installs Playwright Chromium, and runs the recipe tests on pushes to `main` and on pull requests.
 
 ## Engineering checklist
 
@@ -128,7 +203,7 @@ See [practa11y/accessible-components](https://github.com/practa11y/accessible-co
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Run `npm test` before opening a pull request.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Run `npm run test:all` before opening a pull request.
 
 ## About PRACTA11Y LTD
 

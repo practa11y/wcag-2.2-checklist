@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "standard": "WCAG 2.2",
   "maintainedBy": "PRACTA11Y LTD",
   "website": "https://practa11y.com",
@@ -832,7 +832,9 @@
         "ukPsbar": true,
         "adaTitleII": true
       },
-      "guidePath": "guides/2.4.13-focus-appearance.md"
+      "guidePath": "guides/2.4.13-focus-appearance.md",
+      "recipePath": "recipes/focus-appearance.ts",
+      "testPath": "tests/focus-appearance.spec.ts"
     },
     {
       "id": "2.4.11",
@@ -857,7 +859,9 @@
         "ukPsbar": true,
         "adaTitleII": true
       },
-      "guidePath": "guides/2.4.11-focus-not-obscured-minimum.md"
+      "guidePath": "guides/2.4.11-focus-not-obscured-minimum.md",
+      "recipePath": "recipes/focus-not-obscured.ts",
+      "testPath": "tests/focus-not-obscured.spec.ts"
     },
     {
       "id": "2.4.12",
@@ -906,7 +910,9 @@
         "ukPsbar": false,
         "adaTitleII": false
       },
-      "guidePath": "guides/2.4.13-focus-appearance.md"
+      "guidePath": "guides/2.4.13-focus-appearance.md",
+      "recipePath": "recipes/focus-appearance.ts",
+      "testPath": "tests/focus-appearance.spec.ts"
     },
     {
       "id": "2.5.1",
@@ -1027,7 +1033,9 @@
         "ukPsbar": true,
         "adaTitleII": true
       },
-      "guidePath": "guides/2.5.7-dragging-movements.md"
+      "guidePath": "guides/2.5.7-dragging-movements.md",
+      "recipePath": "recipes/dragging.ts",
+      "testPath": "tests/dragging.spec.ts"
     },
     {
       "id": "2.5.8",
@@ -1054,7 +1062,9 @@
         "ukPsbar": true,
         "adaTitleII": true
       },
-      "guidePath": "guides/2.5.8-target-size-minimum.md"
+      "guidePath": "guides/2.5.8-target-size-minimum.md",
+      "recipePath": "recipes/target-size.ts",
+      "testPath": "tests/target-size.spec.ts"
     },
     {
       "id": "3.1.1",
@@ -1343,7 +1353,9 @@
         "ukPsbar": true,
         "adaTitleII": true
       },
-      "guidePath": "guides/3.3.7-redundant-entry.md"
+      "guidePath": "guides/3.3.7-redundant-entry.md",
+      "recipePath": "recipes/redundant-entry.ts",
+      "testPath": "tests/redundant-entry.spec.ts"
     },
     {
       "id": "3.3.8",
@@ -1368,7 +1380,9 @@
         "ukPsbar": true,
         "adaTitleII": true
       },
-      "guidePath": "guides/3.3.8-accessible-authentication.md"
+      "guidePath": "guides/3.3.8-accessible-authentication.md",
+      "recipePath": "recipes/accessible-auth.ts",
+      "testPath": "tests/accessible-auth.spec.ts"
     },
     {
       "id": "3.3.9",
@@ -1392,7 +1406,9 @@
         "ukPsbar": false,
         "adaTitleII": false
       },
-      "guidePath": "guides/3.3.8-accessible-authentication.md"
+      "guidePath": "guides/3.3.8-accessible-authentication.md",
+      "recipePath": "recipes/accessible-auth.ts",
+      "testPath": "tests/accessible-auth.spec.ts"
     },
     {
       "id": "4.1.2",

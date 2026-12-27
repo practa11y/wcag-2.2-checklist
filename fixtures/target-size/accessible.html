@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Target size accessible fixture</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+    <style>
+      .toolbar {
+        display: flex;
+        gap: 8px;
+      }
+
+      .toolbar button {
+        min-width: 24px;
+        min-height: 24px;
+        padding: 4px 8px;
+      }
+
+      .spaced {
+        display: flex;
+        gap: 12px;
+        margin-top: 2rem;
+      }
+
+      .spaced button {
+        width: 16px;
+        height: 16px;
+        padding: 0;
+        border: 1px solid #0b1f33;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Editor toolbar</h1>
+      <div class="toolbar">
+        <button type="button" id="bold">Bold</button>
+        <button type="button" id="italic">Italic</button>
+        <button type="button" id="underline">Underline</button>
+      </div>
+      <p>
+        Read the
+        <a id="inline-help" href="/target-size/accessible.html">target size notes</a>
+        before publishing.
+      </p>
+      <div class="spaced" aria-label="Compact icon row with spacing">
+        <button type="button" id="tiny-a" aria-label="Previous item">‹</button>
+        <button type="button" id="tiny-b" aria-label="Next item">›</button>
+      </div>
+    </main>
+  </body>
+</html>

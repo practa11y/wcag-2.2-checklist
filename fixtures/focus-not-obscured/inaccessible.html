@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delivery details</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+    <style>
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        min-height: 5.5rem;
+        padding: 0.75rem 1rem;
+        background: #0b1f33;
+        color: #fff;
+      }
+
+      /* Fixed banner covers the focused fields after they receive keyboard focus. */
+      .cookie-banner {
+        position: fixed;
+        inset: 5.5rem 0 0 0;
+        z-index: 20;
+        padding: 1rem;
+        background: #fff;
+        border-top: 1px solid #0b1f33;
+      }
+
+      .site-header a {
+        color: #fff;
+      }
+
+      .field {
+        display: block;
+        margin: 1.25rem 0;
+      }
+
+      input {
+        display: block;
+        width: 16rem;
+        min-height: 2.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/focus-not-obscured/inaccessible.html">Example Shop</a>
+    </header>
+    <main>
+      <h1>Delivery details</h1>
+      <p>Sticky header with no scroll padding. Focused fields can sit fully underneath it.</p>
+      <label class="field" for="name">Full name <input id="name" name="name" autocomplete="name" /></label>
+      <label class="field" for="email">Email <input id="email" name="email" type="email" autocomplete="email" /></label>
+      <label class="field" for="line1">Address line 1 <input id="line1" name="line1" autocomplete="address-line1" /></label>
+      <label class="field" for="line2">Address line 2 <input id="line2" name="line2" autocomplete="address-line2" /></label>
+      <label class="field" for="city">Town or city <input id="city" name="city" autocomplete="address-level2" /></label>
+      <label class="field" for="postcode">Postcode <input id="postcode" name="postcode" autocomplete="postal-code" /></label>
+      <label class="field" for="phone">Phone <input id="phone" name="phone" type="tel" autocomplete="tel" /></label>
+      <label class="field" for="notes">Delivery notes <input id="notes" name="notes" /></label>
+      <button type="button" id="continue">Continue</button>
+    </main>
+    <div class="cookie-banner" role="region" aria-label="Cookie consent">
+      <p>We use cookies to keep the shop working.</p>
+      <button type="button" id="accept-cookies">Accept cookies</button>
+    </div>
+  </body>
+</html>

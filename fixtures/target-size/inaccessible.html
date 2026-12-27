@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Target size inaccessible fixture</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+    <style>
+      .toolbar {
+        display: flex;
+        gap: 0;
+      }
+
+      .toolbar button {
+        width: 16px;
+        height: 16px;
+        padding: 0;
+        border: 0;
+        background: #dbe7f3;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Editor toolbar</h1>
+      <div class="toolbar">
+        <button type="button" id="bold" aria-label="Bold">B</button>
+        <button type="button" id="italic" aria-label="Italic">I</button>
+        <button type="button" id="underline" aria-label="Underline">U</button>
+      </div>
+    </main>
+  </body>
+</html>

@@ -12,6 +12,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_PATH = join(ROOT, "data", "wcag-2.2.json");
 const SCHEMA_PATH = join(ROOT, "schemas", "wcag-2.2.schema.json");
 const GUIDES_DIR = join(ROOT, "guides");
+const MANUAL_DIR = join(ROOT, "manual");
 
 const NEW_WCAG_22_IDS = [
   "2.4.11",
@@ -230,9 +231,10 @@ function validateSchema(schemaRoot, schema, value, path) {
 
 function collectMarkdownFiles() {
   const files = [join(ROOT, "README.md"), join(ROOT, "CONTRIBUTING.md")];
-  if (existsSync(GUIDES_DIR)) {
-    for (const name of readdirSync(GUIDES_DIR)) {
-      if (name.endsWith(".md")) files.push(join(GUIDES_DIR, name));
+  for (const directory of [GUIDES_DIR, MANUAL_DIR]) {
+    if (!existsSync(directory)) continue;
+    for (const name of readdirSync(directory)) {
+      if (name.endsWith(".md")) files.push(join(directory, name));
     }
   }
   return files;
@@ -346,6 +348,14 @@ function validateDatasetRules(dataset) {
         fail(`${criterion.id} guidePath does not exist: ${criterion.guidePath}`);
       }
     }
+
+    for (const key of ["recipePath", "testPath"]) {
+      if (!criterion[key]) continue;
+      const referenced = join(ROOT, criterion[key]);
+      if (!existsSync(referenced) || !statSync(referenced).isFile()) {
+        fail(`${criterion.id} ${key} does not exist: ${criterion[key]}`);
+      }
+    }
   }
 
   if (counts.A !== 31) fail(`Expected 31 Level A criteria, found ${counts.A}`);
@@ -413,7 +423,8 @@ function main() {
   console.log("- 9 WCAG 2.2 success criteria are marked newInWcag22");
   console.log("- 4.1.1 Parsing is documented as obsolete and omitted from active criteria");
   console.log("- guidePath values and guides/*.md files are consistent");
-  console.log("- internal Markdown links in README.md, CONTRIBUTING.md, and guides/*.md resolve");
+  console.log("- internal Markdown links in README.md, CONTRIBUTING.md, guides/*.md, and manual/*.md resolve");
+  console.log("- recipePath and testPath values resolve when present");
 }
 
 main();
