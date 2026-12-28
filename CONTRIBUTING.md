@@ -16,11 +16,12 @@ npm run typecheck
 npm run test:recipes
 ```
 
-`npm test` checks the dataset against [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json), confirms guide, recipe, and test files exist, and resolves internal Markdown links.
+`npm test` checks the dataset against [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json), checks [`data/compliance-mapping.json`](./data/compliance-mapping.json) against [`schemas/compliance-mapping.schema.json`](./schemas/compliance-mapping.schema.json), confirms guide, recipe, and test files exist, and resolves internal Markdown links.
 
 ## What to change
 
 - Update [`data/wcag-2.2.json`](./data/wcag-2.2.json) when criterion metadata, test steps, or axe-core rule mappings change.
+- Update [`data/compliance-mapping.json`](./data/compliance-mapping.json) and [`docs/compliance-mapping.md`](./docs/compliance-mapping.md) when a mapped law, standard, or official guidance page changes. Keep a primary source URL on every regulation entry. If a fact cannot be verified, mark it `unverified`. The mapping is not legal advice.
 - Keep official W3C titles, success criterion numbers, levels, and Understanding URLs unchanged unless W3C publishes a correction.
 - Do not add 4.1.1 Parsing as an active criterion. It is obsolete and removed in WCAG 2.2.
 - Keep the nine WCAG 2.2 additions marked `newInWcag22: true`: 2.4.11, 2.4.12, 2.4.13, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8, and 3.3.9.

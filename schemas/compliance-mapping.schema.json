@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://practa11y.com/schemas/compliance-mapping.schema.json",
+  "title": "PRACTA11Y WCAG 2.2 Compliance Mapping",
+  "description": "Machine-readable mapping of WCAG 2.2 success criteria to EN 301 549, the European Accessibility Act, UK PSBAR, ADA Title II, and ADA Title III. Engineering guidance, not legal advice.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "standard",
+    "maintainedBy",
+    "website",
+    "verifiedOn",
+    "disclaimer",
+    "notes",
+    "regimes",
+    "criteria"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "standard": {
+      "type": "string",
+      "const": "WCAG 2.2"
+    },
+    "maintainedBy": {
+      "type": "string",
+      "const": "PRACTA11Y LTD"
+    },
+    "website": {
+      "type": "string",
+      "const": "https://practa11y.com"
+    },
+    "verifiedOn": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "ISO date on which official sources were checked for this mapping."
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 40
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 40
+    },
+    "regimes": {
+      "$ref": "#/$defs/regimes"
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 58,
+      "maxItems": 58,
+      "items": {
+        "$ref": "#/$defs/criterionMapping"
+      }
+    }
+  },
+  "$defs": {
+    "httpsUrl": {
+      "type": "string",
+      "minLength": 12,
+      "pattern": "^https://[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(/[^\\s]*)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "required",
+        "not-in-technical-standard",
+        "best-practice",
+        "not-required",
+        "no-codified-standard",
+        "published-not-cited",
+        "unverified"
+      ]
+    },
+    "sourceList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/httpsUrl"
+      }
+    },
+    "regimes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eaa", "en301549", "ukPsbar", "adaTitleII", "adaTitleIII"],
+      "properties": {
+        "eaa": { "$ref": "#/$defs/regime" },
+        "en301549": { "$ref": "#/$defs/regime" },
+        "ukPsbar": { "$ref": "#/$defs/regime" },
+        "adaTitleII": { "$ref": "#/$defs/regime" },
+        "adaTitleIII": { "$ref": "#/$defs/regime" }
+      }
+    },
+    "regime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "jurisdiction",
+        "technicalStandard",
+        "summary",
+        "sourceUrls",
+        "verifiedFacts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": ["eaa", "en301549", "ukPsbar", "adaTitleII", "adaTitleIII"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 2
+        },
+        "technicalStandard": {
+          "type": "string",
+          "minLength": 3
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 40
+        },
+        "sourceUrls": {
+          "$ref": "#/$defs/sourceList"
+        },
+        "verifiedFacts": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/verifiedFact"
+          }
+        }
+      }
+    },
+    "verifiedFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "sourceUrl", "verification"],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "minLength": 20
+        },
+        "sourceUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "verification": {
+          "type": "string",
+          "enum": ["verified", "unverified"]
+        }
+      }
+    },
+    "criterionMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "level",
+        "newInWcag22",
+        "inWcag21",
+        "eaa",
+        "en301549",
+        "ukPsbar",
+        "adaTitleII",
+        "adaTitleIII"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[1-4]\\.[0-9]+\\.[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "type": "string",
+          "enum": ["A", "AA", "AAA"]
+        },
+        "newInWcag22": {
+          "type": "boolean"
+        },
+        "inWcag21": {
+          "type": "boolean"
+        },
+        "eaa": { "$ref": "#/$defs/regimeEntry" },
+        "en301549": { "$ref": "#/$defs/en301549Entry" },
+        "ukPsbar": { "$ref": "#/$defs/regimeEntry" },
+        "adaTitleII": { "$ref": "#/$defs/regimeEntry" },
+        "adaTitleIII": { "$ref": "#/$defs/regimeEntry" }
+      }
+    },
+    "regimeEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "sourceUrl", "notes"],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "sourceUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 20
+        },
+        "clause": {
+          "type": "string",
+          "pattern": "^9(\\.[0-9]+)+$"
+        }
+      }
+    },
+    "en301549Entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v321", "v411"],
+      "properties": {
+        "v321": { "$ref": "#/$defs/en301549VersionEntry" },
+        "v411": { "$ref": "#/$defs/en301549VersionEntry" }
+      }
+    },
+    "en301549VersionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "sourceUrl", "notes"],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "clause": {
+          "type": "string",
+          "pattern": "^9(\\.[0-9]+)+$"
+        },
+        "sourceUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # WCAG 2.2 Engineering Checklist and Dataset
 
-Maintained by **PRACTA11Y LTD**. This repository is a developer-ready WCAG 2.2 checklist: a machine-readable dataset, a JSON Schema, deep-dive guides for the new WCAG 2.2 success criteria, Playwright testing recipes, screen reader checklists, and a validator.
+Maintained by **PRACTA11Y LTD**. This repository is a developer-ready WCAG 2.2 checklist: a machine-readable dataset, a JSON Schema, a compliance mapping to the EAA, UK PSBAR, and the ADA, deep-dive guides for the new WCAG 2.2 success criteria, Playwright testing recipes, screen reader checklists, and a validator.
 
 Use it to review web applications against WCAG 2.2, feed criterion metadata into engineering tools, and test the nine success criteria added in WCAG 2.2.
 
@@ -10,8 +10,11 @@ Use it to review web applications against WCAG 2.2, feed criterion metadata into
 | --- | --- |
 | [`data/wcag-2.2.json`](./data/wcag-2.2.json) | Machine-readable WCAG 2.2 dataset |
 | [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json) | JSON Schema for the dataset |
+| [`data/compliance-mapping.json`](./data/compliance-mapping.json) | WCAG 2.2 mapping to EN 301 549, the EAA, UK PSBAR, ADA Title II, and ADA Title III |
+| [`schemas/compliance-mapping.schema.json`](./schemas/compliance-mapping.schema.json) | JSON Schema for the compliance mapping |
+| [`docs/compliance-mapping.md`](./docs/compliance-mapping.md) | How the mapping works, including WCAG 2.1 and 2.2 gaps. Not legal advice |
 | [`guides/`](./guides/) | Engineering guides for the nine new WCAG 2.2 criteria |
-| [`scripts/validate.mjs`](./scripts/validate.mjs) | Node.js validator for the dataset, schema, guides, and links |
+| [`scripts/validate.mjs`](./scripts/validate.mjs) | Node.js validator for the dataset, compliance mapping, schema, guides, and links |
 | [`recipes/`](./recipes/) | Importable Playwright helpers for axe scans and WCAG 2.2 checks that axe-core does not fully cover |
 | [`fixtures/`](./fixtures/) | Paired accessible and inaccessible HTML pages for each recipe |
 | [`tests/`](./tests/) | Playwright tests that prove each recipe on those fixtures |
@@ -64,7 +67,7 @@ Each object in `criteria` includes:
 - `understandingUrl` pointing at the W3C Understanding document
 - `summary` written for engineers
 - `howToTest.automated`, `howToTest.axeRules`, and `howToTest.manualSteps`
-- `compliance.eaa`, `compliance.ukPsbar`, and `compliance.adaTitleII` (`true` for Level A and AA, `false` for AAA)
+- `compliance.eaa`, `compliance.ukPsbar`, and `compliance.adaTitleII` (`true` for Level A and AA, `false` for AAA). These booleans are a coarse Level A/AA indicator. Use [`data/compliance-mapping.json`](./data/compliance-mapping.json) for the regime-specific mapping.
 - optional `guidePath` for criteria with a deep-dive guide
 - optional `recipePath` and `testPath` for criteria with a Playwright recipe and fixture test
 
@@ -79,12 +82,16 @@ npm test
 `npm test` checks that:
 
 - `data/wcag-2.2.json` conforms to `schemas/wcag-2.2.schema.json`
+- `data/compliance-mapping.json` conforms to `schemas/compliance-mapping.schema.json`
+- every compliance mapping id exists in the WCAG 2.2 dataset
+- every compliance mapping source URL is `https` and well-formed
 - criterion IDs are unique and Understanding URLs match the official W3C slugs
 - the dataset contains 31 Level A, 24 Level AA, and 3 Level AAA criteria
 - exactly nine criteria are marked `newInWcag22: true`
 - every `guidePath` exists, and every file in `guides/` is referenced
 - every `recipePath` and `testPath` exists when present
-- internal Markdown links in `README.md`, `CONTRIBUTING.md`, `guides/*.md`, and `manual/*.md` resolve
+- internal Markdown links in `README.md`, `CONTRIBUTING.md`, `guides/*.md`, `manual/*.md`, and `docs/*.md` resolve
+- mapping validation tests in `tests/validate-mapping.test.mjs` pass
 
 ## Automated and manual testing recipes
 

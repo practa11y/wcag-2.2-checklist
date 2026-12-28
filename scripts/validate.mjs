@@ -11,8 +11,29 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_PATH = join(ROOT, "data", "wcag-2.2.json");
 const SCHEMA_PATH = join(ROOT, "schemas", "wcag-2.2.schema.json");
+const MAPPING_PATH = join(ROOT, "data", "compliance-mapping.json");
+const MAPPING_SCHEMA_PATH = join(ROOT, "schemas", "compliance-mapping.schema.json");
 const GUIDES_DIR = join(ROOT, "guides");
 const MANUAL_DIR = join(ROOT, "manual");
+const DOCS_DIR = join(ROOT, "docs");
+
+const OFFICIAL_SOURCE_HOSTS = new Set([
+  "eur-lex.europa.eu",
+  "www.etsi.org",
+  "etsi.org",
+  "www.legislation.gov.uk",
+  "legislation.gov.uk",
+  "www.gov.uk",
+  "gov.uk",
+  "www.ada.gov",
+  "ada.gov",
+  "www.federalregister.gov",
+  "federalregister.gov",
+  "www.w3.org",
+  "w3.org",
+]);
+
+const WCAG_22_AA_ADDITIONS = ["2.4.11", "2.5.7", "2.5.8", "3.2.6", "3.3.7", "3.3.8"];
 
 const NEW_WCAG_22_IDS = [
   "2.4.11",
@@ -231,7 +252,7 @@ function validateSchema(schemaRoot, schema, value, path) {
 
 function collectMarkdownFiles() {
   const files = [join(ROOT, "README.md"), join(ROOT, "CONTRIBUTING.md")];
-  for (const directory of [GUIDES_DIR, MANUAL_DIR]) {
+  for (const directory of [GUIDES_DIR, MANUAL_DIR, DOCS_DIR]) {
     if (!existsSync(directory)) continue;
     for (const name of readdirSync(directory)) {
       if (name.endsWith(".md")) files.push(join(directory, name));
@@ -397,16 +418,185 @@ function validateDatasetRules(dataset) {
   }
 }
 
+function isWellFormedHttpsUrl(value) {
+  if (typeof value !== "string") return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" && Boolean(parsed.hostname) && !value.includes(" ");
+  } catch {
+    return false;
+  }
+}
+
+function isOfficialSourceUrl(value) {
+  if (!isWellFormedHttpsUrl(value)) return false;
+  return OFFICIAL_SOURCE_HOSTS.has(new URL(value).hostname);
+}
+
+function collectMappingUrls(mapping) {
+  const urls = [];
+  if (!mapping || typeof mapping !== "object") return urls;
+
+  for (const regime of Object.values(mapping.regimes ?? {})) {
+    for (const url of regime.sourceUrls ?? []) urls.push(url);
+    for (const fact of regime.verifiedFacts ?? []) {
+      if (fact?.sourceUrl) urls.push(fact.sourceUrl);
+    }
+  }
+
+  for (const criterion of mapping.criteria ?? []) {
+    for (const key of ["eaa", "ukPsbar", "adaTitleII", "adaTitleIII"]) {
+      if (criterion?.[key]?.sourceUrl) urls.push(criterion[key].sourceUrl);
+    }
+    if (criterion?.en301549?.v321?.sourceUrl) urls.push(criterion.en301549.v321.sourceUrl);
+    if (criterion?.en301549?.v411?.sourceUrl) urls.push(criterion.en301549.v411.sourceUrl);
+  }
+
+  return urls;
+}
+
+function validateComplianceMapping(mapping, dataset) {
+  if (!mapping || !Array.isArray(mapping.criteria)) return;
+  if (!dataset || !Array.isArray(dataset.criteria)) {
+    fail("compliance mapping cannot be checked without the WCAG 2.2 dataset");
+    return;
+  }
+
+  if (!/not legal advice/i.test(mapping.disclaimer ?? "")) {
+    fail("compliance mapping disclaimer must state that the mapping is not legal advice");
+  }
+
+  const datasetById = new Map(dataset.criteria.map((criterion) => [criterion.id, criterion]));
+  const mappingIds = mapping.criteria.map((criterion) => criterion.id);
+  const uniqueMappingIds = new Set(mappingIds);
+
+  if (uniqueMappingIds.size !== mappingIds.length) {
+    fail("compliance mapping criterion ids must be unique");
+  }
+
+  for (const id of mappingIds) {
+    if (!datasetById.has(id)) {
+      fail(`compliance mapping id ${id} does not exist in data/wcag-2.2.json`);
+    }
+  }
+
+  for (const criterion of dataset.criteria) {
+    if (!uniqueMappingIds.has(criterion.id)) {
+      fail(`data/wcag-2.2.json criterion ${criterion.id} is missing from the compliance mapping`);
+    }
+  }
+
+  for (const url of collectMappingUrls(mapping)) {
+    if (!isWellFormedHttpsUrl(url)) {
+      fail(`compliance mapping source URL must be https and well-formed: ${url}`);
+      continue;
+    }
+    if (!isOfficialSourceUrl(url)) {
+      fail(`compliance mapping source URL must use an official host: ${url}`);
+    }
+  }
+
+  for (const criterion of mapping.criteria) {
+    const official = datasetById.get(criterion.id);
+    if (!official) continue;
+
+    if (criterion.title !== official.title) {
+      fail(`${criterion.id} mapping title must match the WCAG 2.2 dataset`);
+    }
+    if (criterion.level !== official.level) {
+      fail(`${criterion.id} mapping level must match the WCAG 2.2 dataset`);
+    }
+    if (criterion.newInWcag22 !== official.newInWcag22) {
+      fail(`${criterion.id} mapping newInWcag22 must match the WCAG 2.2 dataset`);
+    }
+    if (criterion.inWcag21 !== !official.newInWcag22) {
+      fail(`${criterion.id} inWcag21 must be ${!official.newInWcag22}`);
+    }
+
+    const isAaa = official.level === "AAA";
+    const isWcag22AaAddition = WCAG_22_AA_ADDITIONS.includes(official.id);
+
+    if (criterion.adaTitleIII?.status !== "no-codified-standard") {
+      fail(`${criterion.id} adaTitleIII.status must be no-codified-standard`);
+    }
+
+    if (isAaa) {
+      for (const key of ["eaa", "ukPsbar", "adaTitleII"]) {
+        if (criterion[key]?.status !== "not-required") {
+          fail(`${criterion.id} ${key}.status must be not-required for Level AAA`);
+        }
+      }
+      if (criterion.en301549?.v321?.status !== "not-required") {
+        fail(`${criterion.id} en301549.v321.status must be not-required for Level AAA`);
+      }
+      continue;
+    }
+
+    if (criterion.ukPsbar?.status !== "required") {
+      fail(`${criterion.id} ukPsbar.status must be required for Level A or AA`);
+    }
+
+    if (isWcag22AaAddition) {
+      if (criterion.en301549?.v321?.status !== "not-in-technical-standard") {
+        fail(`${criterion.id} en301549.v321.status must be not-in-technical-standard`);
+      }
+      if (criterion.adaTitleII?.status !== "not-in-technical-standard") {
+        fail(`${criterion.id} adaTitleII.status must be not-in-technical-standard`);
+      }
+      if (criterion.eaa?.status !== "best-practice") {
+        fail(`${criterion.id} eaa.status must be best-practice`);
+      }
+      if (criterion.en301549?.v411?.status !== "published-not-cited") {
+        fail(`${criterion.id} en301549.v411.status must be published-not-cited`);
+      }
+    } else {
+      if (criterion.en301549?.v321?.status !== "required") {
+        fail(`${criterion.id} en301549.v321.status must be required`);
+      }
+      if (criterion.adaTitleII?.status !== "required") {
+        fail(`${criterion.id} adaTitleII.status must be required`);
+      }
+      if (criterion.eaa?.status !== "required") {
+        fail(`${criterion.id} eaa.status must be required`);
+      }
+      const expectedClause = `9.${criterion.id}`;
+      if (criterion.en301549?.v321?.clause !== expectedClause) {
+        fail(`${criterion.id} en301549.v321.clause must be ${expectedClause}`);
+      }
+    }
+  }
+}
+
+function resetErrors() {
+  errors.length = 0;
+}
+
+function getErrors() {
+  return [...errors];
+}
+
 function main() {
   if (!existsSync(DATA_PATH)) fail("Missing data/wcag-2.2.json");
   if (!existsSync(SCHEMA_PATH)) fail("Missing schemas/wcag-2.2.schema.json");
+  if (!existsSync(MAPPING_PATH)) fail("Missing data/compliance-mapping.json");
+  if (!existsSync(MAPPING_SCHEMA_PATH)) fail("Missing schemas/compliance-mapping.schema.json");
+  if (!existsSync(join(ROOT, "docs", "compliance-mapping.md"))) {
+    fail("Missing docs/compliance-mapping.md");
+  }
 
   const schema = existsSync(SCHEMA_PATH) ? readJson(SCHEMA_PATH) : null;
   const dataset = existsSync(DATA_PATH) ? readJson(DATA_PATH) : null;
+  const mappingSchema = existsSync(MAPPING_SCHEMA_PATH) ? readJson(MAPPING_SCHEMA_PATH) : null;
+  const mapping = existsSync(MAPPING_PATH) ? readJson(MAPPING_PATH) : null;
 
   if (schema && dataset) {
     validateSchema(schema, schema, dataset, "$");
     validateDatasetRules(dataset);
+  }
+
+  if (mappingSchema && mapping) {
+    validateSchema(mappingSchema, mappingSchema, mapping, "$mapping");
+    validateComplianceMapping(mapping, dataset);
   }
 
   validateMarkdownLinks();
@@ -419,12 +609,30 @@ function main() {
 
   console.log("WCAG 2.2 checklist validation passed.");
   console.log("- data/wcag-2.2.json conforms to schemas/wcag-2.2.schema.json");
+  console.log("- data/compliance-mapping.json conforms to schemas/compliance-mapping.schema.json");
   console.log("- 31 Level A, 24 Level AA, and 3 Level AAA criteria are present");
   console.log("- 9 WCAG 2.2 success criteria are marked newInWcag22");
   console.log("- 4.1.1 Parsing is documented as obsolete and omitted from active criteria");
+  console.log("- compliance mapping ids match the WCAG 2.2 dataset");
+  console.log("- compliance mapping source URLs are https, well-formed, and official");
   console.log("- guidePath values and guides/*.md files are consistent");
-  console.log("- internal Markdown links in README.md, CONTRIBUTING.md, guides/*.md, and manual/*.md resolve");
+  console.log("- internal Markdown links in README.md, CONTRIBUTING.md, guides/*.md, manual/*.md, and docs/*.md resolve");
   console.log("- recipePath and testPath values resolve when present");
 }
 
-main();
+const isDirectRun =
+  process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  main();
+}
+
+export {
+  collectMappingUrls,
+  getErrors,
+  isOfficialSourceUrl,
+  isWellFormedHttpsUrl,
+  resetErrors,
+  validateComplianceMapping,
+  validateSchema,
+};

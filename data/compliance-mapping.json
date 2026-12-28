@@ -1,0 +1,2607 @@
+{
+  "version": "1.0.0",
+  "standard": "WCAG 2.2",
+  "maintainedBy": "PRACTA11Y LTD",
+  "website": "https://practa11y.com",
+  "verifiedOn": "2026-12-28",
+  "disclaimer": "This mapping is engineering guidance for WCAG 2.2 success criteria. It is not legal advice, not a conformity assessment, and not a substitute for advice from a qualified adviser in the relevant jurisdiction.",
+  "notes": "Each criterion is keyed by the WCAG 2.2 success criterion id in data/wcag-2.2.json. Status values record whether the criterion is in the current technical standard used for that regime. WCAG 2.2 removed 4.1.1 Parsing; EN 301 549 v3.2.1 clause 9.4.1.1 and WCAG 2.1 still include 4.1.1, so teams that must report WCAG 2.1 conformance may still need to test Parsing. The coarse compliance booleans in data/wcag-2.2.json mark Level A/AA versus AAA and are not a substitute for this mapping.",
+  "regimes": {
+    "eaa": {
+      "id": "eaa",
+      "name": "European Accessibility Act",
+      "jurisdiction": "European Union",
+      "technicalStandard": "Directive (EU) 2019/882 Annex I; engineering mapping via EN 301 549 clause 9",
+      "summary": "The EAA applies to in-scope products and services from 28 June 2025. Websites and mobile applications must be made accessible in a consistent and adequate way by making them perceivable, operable, understandable and robust. This dataset maps those web requirements to WCAG through EN 301 549.",
+      "sourceUrls": [
+        "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+        "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021D1339"
+      ],
+      "verifiedFacts": [
+        {
+          "claim": "Directive (EU) 2019/882 applies to listed products placed on the market after 28 June 2025 and to listed services provided to consumers after 28 June 2025.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+          "verification": "verified"
+        },
+        {
+          "claim": "Annex I Section IV requires websites, related online applications, and mobile applications to be accessible in a consistent and adequate way by making them perceivable, operable, understandable and robust.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+          "verification": "verified"
+        },
+        {
+          "claim": "Article 15 gives a presumption of conformity only for harmonised standards whose references have been published in the Official Journal.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+          "verification": "verified"
+        },
+        {
+          "claim": "EN 301 549 v3.2.1 was cited in the Official Journal by Commission Implementing Decision (EU) 2021/1339 under Directive (EU) 2016/2102, the Web Accessibility Directive.",
+          "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021D1339",
+          "verification": "verified"
+        },
+        {
+          "claim": "As of 28 December 2026, a Commission implementing decision citing EN 301 549 v4.1.1 under Directive (EU) 2019/882 was not found on EUR-Lex.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+          "verification": "unverified"
+        }
+      ]
+    },
+    "en301549": {
+      "id": "en301549",
+      "name": "EN 301 549 Accessibility requirements for ICT products and services",
+      "jurisdiction": "Europe",
+      "technicalStandard": "EN 301 549 v3.2.1 clause 9 (WCAG 2.1 Level AA); EN 301 549 v4.1.1 clause 9 (WCAG 2.2 Level AA)",
+      "summary": "Clause 9 of EN 301 549 sets web requirements by WCAG success criterion. Version 3.2.1 maps to WCAG 2.1 Level AA and remains the edition cited for the Web Accessibility Directive. Version 4.1.1, published in September 2026, maps to WCAG 2.2 Level AA.",
+      "sourceUrls": [
+        "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021D1339",
+        "https://www.w3.org/TR/WCAG21/",
+        "https://www.w3.org/TR/WCAG22/"
+      ],
+      "verifiedFacts": [
+        {
+          "claim": "EN 301 549 v3.2.1 clause 9.0 states that conformance with WCAG 2.1 Level AA is equivalent to conforming with clauses 9.1 to 9.4 and the conformance requirements of clause 9.6.",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "verification": "verified"
+        },
+        {
+          "claim": "EN 301 549 v3.2.1 clause 9.4.1.1 requires web pages to satisfy WCAG 2.1 Success Criterion 4.1.1 Parsing.",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "verification": "verified"
+        },
+        {
+          "claim": "EN 301 549 v4.1.1 clause 9.0 states that conformance with WCAG 2.2 Level AA is equivalent to conforming with clauses 9.1 to 9.4 and clause 9.6, and that WCAG 2.1 Level AA excludes clauses 9.2.4.11, 9.2.5.7, 9.2.5.8, 9.3.2.6, 9.3.3.7 and 9.3.3.8.",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "verification": "verified"
+        },
+        {
+          "claim": "EN 301 549 v4.1.1 marks clause 9.4.1.1 as Void, matching the removal of 4.1.1 Parsing from WCAG 2.2.",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "verification": "verified"
+        },
+        {
+          "claim": "Commission Implementing Decision (EU) 2021/1339 cites EN 301 549 V3.2.1 (2021-03) as the harmonised standard for websites and mobile applications of public sector bodies.",
+          "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021D1339",
+          "verification": "verified"
+        }
+      ]
+    },
+    "ukPsbar": {
+      "id": "ukPsbar",
+      "name": "Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018",
+      "jurisdiction": "United Kingdom",
+      "technicalStandard": "WCAG 2.2 Level AA",
+      "summary": "UK public sector websites and mobile apps must meet the accessibility requirement, publish an accessibility statement, and are monitored against WCAG 2.2 Level AA. Regulation 9 presumes conformity with Level A and AA success criteria in WCAG as recommended by W3C, as amended from time to time.",
+      "sourceUrls": [
+        "https://www.legislation.gov.uk/uksi/2018/952/regulation/9",
+        "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "https://www.gov.uk/guidance/accessibility-monitoring-how-we-test",
+        "https://www.w3.org/TR/WCAG22/"
+      ],
+      "verifiedFacts": [
+        {
+          "claim": "The Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 came into force on 23 September 2018.",
+          "sourceUrl": "https://www.legislation.gov.uk/uksi/2018/952/contents",
+          "verification": "verified"
+        },
+        {
+          "claim": "Regulation 9, as substituted on 26 October 2022, presumes conformity to the extent that the website or mobile application conforms to Level A and AA success criteria in WCAG recommended by W3C, as amended from time to time.",
+          "sourceUrl": "https://www.legislation.gov.uk/uksi/2018/952/regulation/9",
+          "verification": "verified"
+        },
+        {
+          "claim": "GOV.UK guidance last updated 30 September 2024 states that a public sector website or mobile app meets the legal requirements if it meets WCAG 2.2 AA, unless a valid legal reason applies, and publishes an accessibility statement.",
+          "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+          "verification": "verified"
+        },
+        {
+          "claim": "GDS monitoring guidance last updated 30 September 2024 states that monitoring looks at WCAG 2.2 levels A and AA. The 30 September 2024 update removed the earlier section about when GDS would start monitoring the new WCAG 2.2 success criteria.",
+          "sourceUrl": "https://www.gov.uk/guidance/accessibility-monitoring-how-we-test",
+          "verification": "verified"
+        }
+      ]
+    },
+    "adaTitleII": {
+      "id": "adaTitleII",
+      "name": "ADA Title II web and mobile application accessibility rule",
+      "jurisdiction": "United States",
+      "technicalStandard": "WCAG 2.1 Level AA",
+      "summary": "The Department of Justice Title II rule requires state and local government web content and mobile apps to meet WCAG 2.1 Level AA. An April 2026 interim final rule extended the compliance dates. WCAG 2.2 Level A and AA additions are outside that technical standard.",
+      "sourceUrls": [
+        "https://www.ada.gov/resources/2024-03-08-web-rule/",
+        "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web",
+        "https://www.w3.org/TR/WCAG21/"
+      ],
+      "verifiedFacts": [
+        {
+          "claim": "The 24 April 2024 final rule adopts WCAG 2.1 Level AA as the technical standard for web content and mobile apps under Title II of the ADA.",
+          "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+          "verification": "verified"
+        },
+        {
+          "claim": "The 20 April 2026 interim final rule extends the compliance date for public entities with a total population of 50,000 or more from 24 April 2026 to 26 April 2027.",
+          "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web",
+          "verification": "verified"
+        },
+        {
+          "claim": "The 20 April 2026 interim final rule extends the compliance date for public entities with a total population of less than 50,000, and for special district governments, from 26 April 2027 to 26 April 2028.",
+          "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web",
+          "verification": "verified"
+        },
+        {
+          "claim": "ADA.gov states that after those dates state and local governments must continue to make sure their web content and mobile apps meet WCAG 2.1 Level AA.",
+          "sourceUrl": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+          "verification": "verified"
+        }
+      ]
+    },
+    "adaTitleIII": {
+      "id": "adaTitleIII",
+      "name": "ADA Title III public accommodations",
+      "jurisdiction": "United States",
+      "technicalStandard": "No codified web technical standard",
+      "summary": "Title III requires public accommodations to provide full and equal enjoyment of goods and services. DOJ guidance states that the Department does not have a regulation setting out detailed web standards. WCAG is identified as helpful guidance and is commonly used in settlements and enforcement, but it is not a Title III regulatory checklist.",
+      "sourceUrls": [
+        "https://www.ada.gov/resources/web-guidance/",
+        "https://www.w3.org/TR/WCAG22/"
+      ],
+      "verifiedFacts": [
+        {
+          "claim": "ADA.gov guidance dated 18 March 2022 states that the Department of Justice does not have a regulation setting out detailed standards for web accessibility, and that WCAG and Section 508 provide helpful guidance.",
+          "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+          "verification": "verified"
+        },
+        {
+          "claim": "The same guidance states that Title III prohibits discrimination by businesses open to the public and that DOJ has consistently taken the position that the ADA applies to goods and services offered on the web.",
+          "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+          "verification": "verified"
+        },
+        {
+          "claim": "The 18 March 2022 guidance page states that it does not reflect the Title II requirements published on 24 April 2024. Those Title II requirements do not create a Title III technical standard.",
+          "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+          "verification": "verified"
+        }
+      ]
+    }
+  },
+  "criteria": [
+    {
+      "id": "1.1.1",
+      "title": "Non-text Content",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.1.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.1.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.1.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.1.1 requires the web page to satisfy WCAG 2.1 Success Criterion 1.1.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.1.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.1.1 requires WCAG 2.2 Success Criterion 1.1.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.2.1",
+      "title": "Audio-only and Video-only (Prerecorded)",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.2.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.2.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.2.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.2.1 requires the web page to satisfy WCAG 2.1 Success Criterion 1.2.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.2.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.2.1 requires WCAG 2.2 Success Criterion 1.2.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.2.2",
+      "title": "Captions (Prerecorded)",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.2.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.2.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.2.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.2.2 requires the web page to satisfy WCAG 2.1 Success Criterion 1.2.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.2.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.2.2 requires WCAG 2.2 Success Criterion 1.2.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.2.3",
+      "title": "Audio Description or Media Alternative (Prerecorded)",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.2.3",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.2.3, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.2.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.2.3 requires the web page to satisfy WCAG 2.1 Success Criterion 1.2.3."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.2.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.2.3 requires WCAG 2.2 Success Criterion 1.2.3. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.2.4",
+      "title": "Captions (Live)",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.2.4",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.2.4, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.2.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.2.4 requires the web page to satisfy WCAG 2.1 Success Criterion 1.2.4."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.2.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.2.4 requires WCAG 2.2 Success Criterion 1.2.4. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.2.5",
+      "title": "Audio Description (Prerecorded)",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.2.5",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.2.5, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.2.5",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.2.5 requires the web page to satisfy WCAG 2.1 Success Criterion 1.2.5."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.2.5",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.2.5 requires WCAG 2.2 Success Criterion 1.2.5. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.3.1",
+      "title": "Info and Relationships",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.3.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.3.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.3.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.3.1 requires the web page to satisfy WCAG 2.1 Success Criterion 1.3.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.3.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.3.1 requires WCAG 2.2 Success Criterion 1.3.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.3.2",
+      "title": "Meaningful Sequence",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.3.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.3.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.3.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.3.2 requires the web page to satisfy WCAG 2.1 Success Criterion 1.3.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.3.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.3.2 requires WCAG 2.2 Success Criterion 1.3.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.3.3",
+      "title": "Sensory Characteristics",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.3.3",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.3.3, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.3.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.3.3 requires the web page to satisfy WCAG 2.1 Success Criterion 1.3.3."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.3.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.3.3 requires WCAG 2.2 Success Criterion 1.3.3. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.3.4",
+      "title": "Orientation",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.3.4",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.3.4, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.3.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.3.4 requires the web page to satisfy WCAG 2.1 Success Criterion 1.3.4."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.3.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.3.4 requires WCAG 2.2 Success Criterion 1.3.4. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.3.5",
+      "title": "Identify Input Purpose",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.3.5",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.3.5, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.3.5",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.3.5 requires the web page to satisfy WCAG 2.1 Success Criterion 1.3.5."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.3.5",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.3.5 requires WCAG 2.2 Success Criterion 1.3.5. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.1",
+      "title": "Use of Color",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.1 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.1 requires WCAG 2.2 Success Criterion 1.4.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.2",
+      "title": "Audio Control",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.2 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.2 requires WCAG 2.2 Success Criterion 1.4.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.3",
+      "title": "Contrast (Minimum)",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.3",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.3, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.3 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.3."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.3 requires WCAG 2.2 Success Criterion 1.4.3. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.4",
+      "title": "Resize Text",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.4",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.4, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.4 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.4."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.4 requires WCAG 2.2 Success Criterion 1.4.4. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.5",
+      "title": "Images of Text",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.5",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.5, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.5",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.5 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.5."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.5",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.5 requires WCAG 2.2 Success Criterion 1.4.5. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.10",
+      "title": "Reflow",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.10",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.10, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.10",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.10 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.10."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.10",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.10 requires WCAG 2.2 Success Criterion 1.4.10. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.11",
+      "title": "Non-text Contrast",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.11",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.11, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.11",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.11 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.11."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.11",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.11 requires WCAG 2.2 Success Criterion 1.4.11. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.12",
+      "title": "Text Spacing",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.12",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.12, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.12",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.12 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.12."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.12",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.12 requires WCAG 2.2 Success Criterion 1.4.12. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "1.4.13",
+      "title": "Content on Hover or Focus",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.1.4.13",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.1.4.13, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.1.4.13",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.1.4.13 requires the web page to satisfy WCAG 2.1 Success Criterion 1.4.13."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.1.4.13",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.1.4.13 requires WCAG 2.2 Success Criterion 1.4.13. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.1.1",
+      "title": "Keyboard",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.1.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.1.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.1.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.1.1 requires the web page to satisfy WCAG 2.1 Success Criterion 2.1.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.1.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.1.1 requires WCAG 2.2 Success Criterion 2.1.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.1.2",
+      "title": "No Keyboard Trap",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.1.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.1.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.1.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.1.2 requires the web page to satisfy WCAG 2.1 Success Criterion 2.1.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.1.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.1.2 requires WCAG 2.2 Success Criterion 2.1.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.1.4",
+      "title": "Character Key Shortcuts",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.1.4",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.1.4, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.1.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.1.4 requires the web page to satisfy WCAG 2.1 Success Criterion 2.1.4."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.1.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.1.4 requires WCAG 2.2 Success Criterion 2.1.4. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.2.1",
+      "title": "Timing Adjustable",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.2.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.2.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.2.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.2.1 requires the web page to satisfy WCAG 2.1 Success Criterion 2.2.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.2.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.2.1 requires WCAG 2.2 Success Criterion 2.2.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.2.2",
+      "title": "Pause, Stop, Hide",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.2.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.2.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.2.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.2.2 requires the web page to satisfy WCAG 2.1 Success Criterion 2.2.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.2.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.2.2 requires WCAG 2.2 Success Criterion 2.2.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.3.1",
+      "title": "Three Flashes or Below Threshold",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.3.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.3.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.3.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.3.1 requires the web page to satisfy WCAG 2.1 Success Criterion 2.3.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.3.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.3.1 requires WCAG 2.2 Success Criterion 2.3.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.1",
+      "title": "Bypass Blocks",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.4.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.4.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.4.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.4.1 requires the web page to satisfy WCAG 2.1 Success Criterion 2.4.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.4.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.4.1 requires WCAG 2.2 Success Criterion 2.4.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.2",
+      "title": "Page Titled",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.4.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.4.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.4.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.4.2 requires the web page to satisfy WCAG 2.1 Success Criterion 2.4.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.4.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.4.2 requires WCAG 2.2 Success Criterion 2.4.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.3",
+      "title": "Focus Order",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.4.3",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.4.3, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.4.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.4.3 requires the web page to satisfy WCAG 2.1 Success Criterion 2.4.3."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.4.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.4.3 requires WCAG 2.2 Success Criterion 2.4.3. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.4",
+      "title": "Link Purpose (In Context)",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.4.4",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.4.4, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.4.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.4.4 requires the web page to satisfy WCAG 2.1 Success Criterion 2.4.4."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.4.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.4.4 requires WCAG 2.2 Success Criterion 2.4.4. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.5",
+      "title": "Multiple Ways",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.4.5",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.4.5, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.4.5",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.4.5 requires the web page to satisfy WCAG 2.1 Success Criterion 2.4.5."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.4.5",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.4.5 requires WCAG 2.2 Success Criterion 2.4.5. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.6",
+      "title": "Headings and Labels",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.4.6",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.4.6, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.4.6",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.4.6 requires the web page to satisfy WCAG 2.1 Success Criterion 2.4.6."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.4.6",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.4.6 requires WCAG 2.2 Success Criterion 2.4.6. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.7",
+      "title": "Focus Visible",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.4.7",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.4.7, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.4.7",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.4.7 requires the web page to satisfy WCAG 2.1 Success Criterion 2.4.7."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.4.7",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.4.7 requires WCAG 2.2 Success Criterion 2.4.7. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.11",
+      "title": "Focus Not Obscured (Minimum)",
+      "level": "AA",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "best-practice",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "This WCAG 2.2 criterion is not in EN 301 549 v3.2.1 clause 9, which maps to WCAG 2.1 Level AA. It is present in published EN 301 549 v4.1.1. Treat it as current engineering best practice while v4.1.1 citation status is checked separately."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-in-technical-standard",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 states that WCAG 2.1 Level AA is equivalent to clauses 9.1 to 9.4. This WCAG 2.2 addition is not in that edition."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.4.11",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 includes clause 9.2.4.11 for this WCAG 2.2 criterion. The edition was published by ETSI in September 2026. Official Journal citation is recorded at regime level and must be rechecked before treating the clause as a presumption of conformity."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK states that public sector websites and apps meet the legal requirements if they meet WCAG 2.2 AA. GDS monitoring tests WCAG 2.2 levels A and AA."
+      },
+      "adaTitleII": {
+        "status": "not-in-technical-standard",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "The ADA Title II web rule incorporates WCAG 2.1 Level AA. This WCAG 2.2 addition is not part of that technical standard. Meeting WCAG 2.2 AA still covers the WCAG 2.1 AA criteria."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.4.12",
+      "title": "Focus Not Obscured (Enhanced)",
+      "level": "AAA",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "not-required",
+        "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+        "notes": "Level AAA is outside WCAG 2.1 and WCAG 2.2 Level AA. The EAA requires websites and apps to be perceivable, operable, understandable and robust; it does not list WCAG AAA criteria."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-required",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 requires WCAG 2.1 Level AA. Level AAA criteria are informative in that edition and are not required for clause 9 AA conformance."
+        },
+        "v411": {
+          "status": "not-required",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9 requires WCAG 2.2 Level AA. Level AAA criteria remain outside that AA baseline. v4.1.1 is published and is not treated here as a cited harmonised standard."
+        }
+      },
+      "ukPsbar": {
+        "status": "not-required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK guidance and GDS monitoring use WCAG 2.2 Level AA. Level AAA is not the PSBAR technical standard."
+      },
+      "adaTitleII": {
+        "status": "not-required",
+        "sourceUrl": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+        "notes": "The ADA Title II web rule requires WCAG 2.1 Level AA. Level AAA is not part of that technical standard."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance points to WCAG as helpful guidance. Level AAA is not a Title III requirement."
+      }
+    },
+    {
+      "id": "2.4.13",
+      "title": "Focus Appearance",
+      "level": "AAA",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "not-required",
+        "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+        "notes": "Level AAA is outside WCAG 2.1 and WCAG 2.2 Level AA. The EAA requires websites and apps to be perceivable, operable, understandable and robust; it does not list WCAG AAA criteria."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-required",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 requires WCAG 2.1 Level AA. Level AAA criteria are informative in that edition and are not required for clause 9 AA conformance."
+        },
+        "v411": {
+          "status": "not-required",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9 requires WCAG 2.2 Level AA. Level AAA criteria remain outside that AA baseline. v4.1.1 is published and is not treated here as a cited harmonised standard."
+        }
+      },
+      "ukPsbar": {
+        "status": "not-required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK guidance and GDS monitoring use WCAG 2.2 Level AA. Level AAA is not the PSBAR technical standard."
+      },
+      "adaTitleII": {
+        "status": "not-required",
+        "sourceUrl": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+        "notes": "The ADA Title II web rule requires WCAG 2.1 Level AA. Level AAA is not part of that technical standard."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance points to WCAG as helpful guidance. Level AAA is not a Title III requirement."
+      }
+    },
+    {
+      "id": "2.5.1",
+      "title": "Pointer Gestures",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.5.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.5.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.5.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.5.1 requires the web page to satisfy WCAG 2.1 Success Criterion 2.5.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.5.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.5.1 requires WCAG 2.2 Success Criterion 2.5.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.5.2",
+      "title": "Pointer Cancellation",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.5.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.5.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.5.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.5.2 requires the web page to satisfy WCAG 2.1 Success Criterion 2.5.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.5.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.5.2 requires WCAG 2.2 Success Criterion 2.5.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.5.3",
+      "title": "Label in Name",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.5.3",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.5.3, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.5.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.5.3 requires the web page to satisfy WCAG 2.1 Success Criterion 2.5.3."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.5.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.5.3 requires WCAG 2.2 Success Criterion 2.5.3. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.5.4",
+      "title": "Motion Actuation",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.2.5.4",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.2.5.4, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.2.5.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.2.5.4 requires the web page to satisfy WCAG 2.1 Success Criterion 2.5.4."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.5.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.2.5.4 requires WCAG 2.2 Success Criterion 2.5.4. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.5.7",
+      "title": "Dragging Movements",
+      "level": "AA",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "best-practice",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "This WCAG 2.2 criterion is not in EN 301 549 v3.2.1 clause 9, which maps to WCAG 2.1 Level AA. It is present in published EN 301 549 v4.1.1. Treat it as current engineering best practice while v4.1.1 citation status is checked separately."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-in-technical-standard",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 states that WCAG 2.1 Level AA is equivalent to clauses 9.1 to 9.4. This WCAG 2.2 addition is not in that edition."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.5.7",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 includes clause 9.2.5.7 for this WCAG 2.2 criterion. The edition was published by ETSI in September 2026. Official Journal citation is recorded at regime level and must be rechecked before treating the clause as a presumption of conformity."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK states that public sector websites and apps meet the legal requirements if they meet WCAG 2.2 AA. GDS monitoring tests WCAG 2.2 levels A and AA."
+      },
+      "adaTitleII": {
+        "status": "not-in-technical-standard",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "The ADA Title II web rule incorporates WCAG 2.1 Level AA. This WCAG 2.2 addition is not part of that technical standard. Meeting WCAG 2.2 AA still covers the WCAG 2.1 AA criteria."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "2.5.8",
+      "title": "Target Size (Minimum)",
+      "level": "AA",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "best-practice",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "This WCAG 2.2 criterion is not in EN 301 549 v3.2.1 clause 9, which maps to WCAG 2.1 Level AA. It is present in published EN 301 549 v4.1.1. Treat it as current engineering best practice while v4.1.1 citation status is checked separately."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-in-technical-standard",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 states that WCAG 2.1 Level AA is equivalent to clauses 9.1 to 9.4. This WCAG 2.2 addition is not in that edition."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.2.5.8",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 includes clause 9.2.5.8 for this WCAG 2.2 criterion. The edition was published by ETSI in September 2026. Official Journal citation is recorded at regime level and must be rechecked before treating the clause as a presumption of conformity."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK states that public sector websites and apps meet the legal requirements if they meet WCAG 2.2 AA. GDS monitoring tests WCAG 2.2 levels A and AA."
+      },
+      "adaTitleII": {
+        "status": "not-in-technical-standard",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "The ADA Title II web rule incorporates WCAG 2.1 Level AA. This WCAG 2.2 addition is not part of that technical standard. Meeting WCAG 2.2 AA still covers the WCAG 2.1 AA criteria."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.1.1",
+      "title": "Language of Page",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.1.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.1.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.1.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.1.1 requires the web page to satisfy WCAG 2.1 Success Criterion 3.1.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.1.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.1.1 requires WCAG 2.2 Success Criterion 3.1.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.1.2",
+      "title": "Language of Parts",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.1.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.1.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.1.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.1.2 requires the web page to satisfy WCAG 2.1 Success Criterion 3.1.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.1.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.1.2 requires WCAG 2.2 Success Criterion 3.1.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.2.1",
+      "title": "On Focus",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.2.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.2.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.2.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.2.1 requires the web page to satisfy WCAG 2.1 Success Criterion 3.2.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.2.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.2.1 requires WCAG 2.2 Success Criterion 3.2.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.2.2",
+      "title": "On Input",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.2.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.2.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.2.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.2.2 requires the web page to satisfy WCAG 2.1 Success Criterion 3.2.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.2.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.2.2 requires WCAG 2.2 Success Criterion 3.2.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.2.3",
+      "title": "Consistent Navigation",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.2.3",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.2.3, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.2.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.2.3 requires the web page to satisfy WCAG 2.1 Success Criterion 3.2.3."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.2.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.2.3 requires WCAG 2.2 Success Criterion 3.2.3. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.2.4",
+      "title": "Consistent Identification",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.2.4",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.2.4, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.2.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.2.4 requires the web page to satisfy WCAG 2.1 Success Criterion 3.2.4."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.2.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.2.4 requires WCAG 2.2 Success Criterion 3.2.4. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.2.6",
+      "title": "Consistent Help",
+      "level": "A",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "best-practice",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "This WCAG 2.2 criterion is not in EN 301 549 v3.2.1 clause 9, which maps to WCAG 2.1 Level AA. It is present in published EN 301 549 v4.1.1. Treat it as current engineering best practice while v4.1.1 citation status is checked separately."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-in-technical-standard",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 states that WCAG 2.1 Level AA is equivalent to clauses 9.1 to 9.4. This WCAG 2.2 addition is not in that edition."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.2.6",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 includes clause 9.3.2.6 for this WCAG 2.2 criterion. The edition was published by ETSI in September 2026. Official Journal citation is recorded at regime level and must be rechecked before treating the clause as a presumption of conformity."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK states that public sector websites and apps meet the legal requirements if they meet WCAG 2.2 AA. GDS monitoring tests WCAG 2.2 levels A and AA."
+      },
+      "adaTitleII": {
+        "status": "not-in-technical-standard",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "The ADA Title II web rule incorporates WCAG 2.1 Level AA. This WCAG 2.2 addition is not part of that technical standard. Meeting WCAG 2.2 AA still covers the WCAG 2.1 AA criteria."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.3.1",
+      "title": "Error Identification",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.3.1",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.3.1, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.3.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.3.1 requires the web page to satisfy WCAG 2.1 Success Criterion 3.3.1."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.3.1",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.3.1 requires WCAG 2.2 Success Criterion 3.3.1. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.3.2",
+      "title": "Labels or Instructions",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.3.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.3.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.3.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.3.2 requires the web page to satisfy WCAG 2.1 Success Criterion 3.3.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.3.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.3.2 requires WCAG 2.2 Success Criterion 3.3.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.3.3",
+      "title": "Error Suggestion",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.3.3",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.3.3, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.3.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.3.3 requires the web page to satisfy WCAG 2.1 Success Criterion 3.3.3."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.3.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.3.3 requires WCAG 2.2 Success Criterion 3.3.3. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.3.4",
+      "title": "Error Prevention (Legal, Financial, Data)",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.3.3.4",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.3.3.4, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.3.3.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.3.3.4 requires the web page to satisfy WCAG 2.1 Success Criterion 3.3.4."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.3.4",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.3.3.4 requires WCAG 2.2 Success Criterion 3.3.4. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.3.7",
+      "title": "Redundant Entry",
+      "level": "A",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "best-practice",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "This WCAG 2.2 criterion is not in EN 301 549 v3.2.1 clause 9, which maps to WCAG 2.1 Level AA. It is present in published EN 301 549 v4.1.1. Treat it as current engineering best practice while v4.1.1 citation status is checked separately."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-in-technical-standard",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 states that WCAG 2.1 Level AA is equivalent to clauses 9.1 to 9.4. This WCAG 2.2 addition is not in that edition."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.3.7",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 includes clause 9.3.3.7 for this WCAG 2.2 criterion. The edition was published by ETSI in September 2026. Official Journal citation is recorded at regime level and must be rechecked before treating the clause as a presumption of conformity."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK states that public sector websites and apps meet the legal requirements if they meet WCAG 2.2 AA. GDS monitoring tests WCAG 2.2 levels A and AA."
+      },
+      "adaTitleII": {
+        "status": "not-in-technical-standard",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "The ADA Title II web rule incorporates WCAG 2.1 Level AA. This WCAG 2.2 addition is not part of that technical standard. Meeting WCAG 2.2 AA still covers the WCAG 2.1 AA criteria."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.3.8",
+      "title": "Accessible Authentication (Minimum)",
+      "level": "AA",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "best-practice",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "This WCAG 2.2 criterion is not in EN 301 549 v3.2.1 clause 9, which maps to WCAG 2.1 Level AA. It is present in published EN 301 549 v4.1.1. Treat it as current engineering best practice while v4.1.1 citation status is checked separately."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-in-technical-standard",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 states that WCAG 2.1 Level AA is equivalent to clauses 9.1 to 9.4. This WCAG 2.2 addition is not in that edition."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.3.3.8",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 includes clause 9.3.3.8 for this WCAG 2.2 criterion. The edition was published by ETSI in September 2026. Official Journal citation is recorded at regime level and must be rechecked before treating the clause as a presumption of conformity."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK states that public sector websites and apps meet the legal requirements if they meet WCAG 2.2 AA. GDS monitoring tests WCAG 2.2 levels A and AA."
+      },
+      "adaTitleII": {
+        "status": "not-in-technical-standard",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "The ADA Title II web rule incorporates WCAG 2.1 Level AA. This WCAG 2.2 addition is not part of that technical standard. Meeting WCAG 2.2 AA still covers the WCAG 2.1 AA criteria."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "3.3.9",
+      "title": "Accessible Authentication (Enhanced)",
+      "level": "AAA",
+      "newInWcag22": true,
+      "inWcag21": false,
+      "eaa": {
+        "status": "not-required",
+        "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+        "notes": "Level AAA is outside WCAG 2.1 and WCAG 2.2 Level AA. The EAA requires websites and apps to be perceivable, operable, understandable and robust; it does not list WCAG AAA criteria."
+      },
+      "en301549": {
+        "v321": {
+          "status": "not-required",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9 requires WCAG 2.1 Level AA. Level AAA criteria are informative in that edition and are not required for clause 9 AA conformance."
+        },
+        "v411": {
+          "status": "not-required",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9 requires WCAG 2.2 Level AA. Level AAA criteria remain outside that AA baseline. v4.1.1 is published and is not treated here as a cited harmonised standard."
+        }
+      },
+      "ukPsbar": {
+        "status": "not-required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "GOV.UK guidance and GDS monitoring use WCAG 2.2 Level AA. Level AAA is not the PSBAR technical standard."
+      },
+      "adaTitleII": {
+        "status": "not-required",
+        "sourceUrl": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+        "notes": "The ADA Title II web rule requires WCAG 2.1 Level AA. Level AAA is not part of that technical standard."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance points to WCAG as helpful guidance. Level AAA is not a Title III requirement."
+      }
+    },
+    {
+      "id": "4.1.2",
+      "title": "Name, Role, Value",
+      "level": "A",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.4.1.2",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.4.1.2, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.4.1.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.4.1.2 requires the web page to satisfy WCAG 2.1 Success Criterion 4.1.2."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.4.1.2",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.4.1.2 requires WCAG 2.2 Success Criterion 4.1.2. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    },
+    {
+      "id": "4.1.3",
+      "title": "Status Messages",
+      "level": "AA",
+      "newInWcag22": false,
+      "inWcag21": true,
+      "eaa": {
+        "status": "required",
+        "clause": "9.4.1.3",
+        "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "notes": "Mapped for engineering use to EN 301 549 v3.2.1 clause 9.4.1.3, which requires the matching WCAG 2.1 success criterion. The EAA itself requires websites and mobile applications to be perceivable, operable, understandable and robust."
+      },
+      "en301549": {
+        "v321": {
+          "status": "required",
+          "clause": "9.4.1.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+          "notes": "EN 301 549 v3.2.1 clause 9.4.1.3 requires the web page to satisfy WCAG 2.1 Success Criterion 4.1.3."
+        },
+        "v411": {
+          "status": "published-not-cited",
+          "clause": "9.4.1.3",
+          "sourceUrl": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+          "notes": "EN 301 549 v4.1.1 clause 9.4.1.3 requires WCAG 2.2 Success Criterion 4.1.3. The edition is published. Citation in the Official Journal is recorded at regime level."
+        }
+      },
+      "ukPsbar": {
+        "status": "required",
+        "sourceUrl": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "notes": "This criterion is in WCAG 2.2 Level A or AA, which GOV.UK names as the standard public sector websites and apps must meet."
+      },
+      "adaTitleII": {
+        "status": "required",
+        "sourceUrl": "https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state",
+        "notes": "This criterion is in WCAG 2.1 Level A or AA, the technical standard incorporated by the ADA Title II web rule."
+      },
+      "adaTitleIII": {
+        "status": "no-codified-standard",
+        "sourceUrl": "https://www.ada.gov/resources/web-guidance/",
+        "notes": "ADA Title III has no codified web technical standard. DOJ guidance says WCAG provides helpful guidance. This criterion is commonly used in audits and settlements, but it is not a Title III regulatory requirement."
+      }
+    }
+  ]
+}
