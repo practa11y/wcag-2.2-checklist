@@ -1,10 +1,64 @@
-# WCAG 2.2 Engineering Checklist and Dataset
+# WCAG 2.2 engineering checklist
 
-Maintained by **PRACTA11Y LTD**. This repository is a developer-ready WCAG 2.2 checklist: a machine-readable dataset, a JSON Schema, a compliance mapping to the EAA, UK PSBAR, and the ADA, deep-dive guides for the new WCAG 2.2 success criteria, Playwright testing recipes, screen reader checklists, and a validator.
+A developer-ready WCAG 2.2 checklist: machine-readable criteria, Playwright recipes for checks axe-core does not fully cover, and a mapping to the EAA, EN 301 549, UK PSBAR, and the ADA.
 
-Use it to review web applications against WCAG 2.2, feed criterion metadata into engineering tools, and test the nine success criteria added in WCAG 2.2.
+[![MIT License](https://img.shields.io/github/license/practa11y/wcag-2.2-checklist)](./LICENSE)
+[![CI status](https://github.com/practa11y/wcag-2.2-checklist/actions/workflows/ci.yml/badge.svg)](https://github.com/practa11y/wcag-2.2-checklist/actions/workflows/ci.yml)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-1b5e3b.svg)](./CONTRIBUTING.md)
+[![WCAG 2.2](https://img.shields.io/badge/WCAG-2.2-0b4f8a.svg)](https://www.w3.org/TR/WCAG22/)
 
-## What is in this repository
+Maintained by **PRACTA11Y LTD**. Use this repository to review web applications against WCAG 2.2, feed criterion metadata into engineering tools, and test the nine success criteria added in WCAG 2.2.
+
+![Diagram of the WCAG 2.2 engineering checklist grouped by Perceivable, Operable, Understandable, and Robust, beside the 2.5.8 target size Playwright recipe: accessible 24 CSS pixel buttons pass, packed 16 CSS pixel buttons fail, and an inline help link is marked for manual review.](./docs/wcag-2.2-checklist-overview.svg)
+
+The diagram matches files in this repository. The left panel is the review checklist later in this README. The right panel is the outcome of [`recipes/target-size.ts`](./recipes/target-size.ts) on [`fixtures/target-size/accessible.html`](./fixtures/target-size/accessible.html) and [`fixtures/target-size/inaccessible.html`](./fixtures/target-size/inaccessible.html), as asserted in [`tests/target-size.spec.ts`](./tests/target-size.spec.ts).
+
+## Contents
+
+- [Quick start](#quick-start)
+- [What's inside](#whats-inside)
+- [Who this is for](#who-this-is-for)
+- [How this maps to laws](#how-this-maps-to-laws)
+- [WCAG 2.2 scope](#wcag-22-scope)
+- [New WCAG 2.2 criteria and guides](#new-wcag-22-criteria-and-guides)
+- [Dataset fields](#dataset-fields)
+- [Validate the dataset](#validate-the-dataset)
+- [Automated and manual testing recipes](#automated-and-manual-testing-recipes)
+- [Engineering checklist](#engineering-checklist)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [Related project](#related-project)
+- [About PRACTA11Y LTD](#about-practa11y-ltd)
+- [License](#license)
+
+## Quick start
+
+### Use the checklist
+
+1. Read the [engineering checklist](#engineering-checklist) for a practical WCAG 2.2 review pass.
+2. Open a [guide for a new WCAG 2.2 criterion](#new-wcag-22-criteria-and-guides) when you need implementation and test detail.
+3. Look up the same criterion `id` in [`data/wcag-2.2.json`](./data/wcag-2.2.json) for summaries, axe-core rules, and manual steps.
+4. Check [`data/compliance-mapping.json`](./data/compliance-mapping.json) when you need the EAA, EN 301 549, UK PSBAR, or ADA status. The mapping is not legal advice.
+
+### Run the Playwright recipes
+
+Requires Node.js 20 or later.
+
+```bash
+git clone https://github.com/practa11y/wcag-2.2-checklist.git
+cd wcag-2.2-checklist
+npm ci
+npx playwright install --with-deps chromium
+npm test
+npm run typecheck
+npm run test:recipes
+```
+
+`npm test` validates the dataset, schemas, compliance mapping, guides, and internal Markdown links. `npm run test:recipes` runs the Playwright tests against the paired fixtures. `npm run test:all` runs the validator, typecheck, and recipe tests together.
+
+To use a recipe in your own Playwright test, import it from [`recipes/index.ts`](./recipes/index.ts). See the [usage snippet](#usage-snippet).
+
+## What's inside
 
 | Path | Purpose |
 | --- | --- |
@@ -13,6 +67,7 @@ Use it to review web applications against WCAG 2.2, feed criterion metadata into
 | [`data/compliance-mapping.json`](./data/compliance-mapping.json) | WCAG 2.2 mapping to EN 301 549, the EAA, UK PSBAR, ADA Title II, and ADA Title III |
 | [`schemas/compliance-mapping.schema.json`](./schemas/compliance-mapping.schema.json) | JSON Schema for the compliance mapping |
 | [`docs/compliance-mapping.md`](./docs/compliance-mapping.md) | How the mapping works, including WCAG 2.1 and 2.2 gaps. Not legal advice |
+| [`docs/wcag-2.2-checklist-overview.svg`](./docs/wcag-2.2-checklist-overview.svg) | Accessible overview diagram used in this README |
 | [`guides/`](./guides/) | Engineering guides for the nine new WCAG 2.2 criteria |
 | [`scripts/validate.mjs`](./scripts/validate.mjs) | Node.js validator for the dataset, compliance mapping, schema, guides, and links |
 | [`recipes/`](./recipes/) | Importable Playwright helpers for axe scans and WCAG 2.2 checks that axe-core does not fully cover |
@@ -20,6 +75,31 @@ Use it to review web applications against WCAG 2.2, feed criterion metadata into
 | [`tests/`](./tests/) | Playwright tests that prove each recipe on those fixtures |
 | [`manual/`](./manual/) | Screen reader verification checklists for NVDA, JAWS, VoiceOver, and TalkBack |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to propose dataset, guide, or recipe changes |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Contributor Covenant for participation in this project |
+
+## Who this is for
+
+| Role | How to use this repository |
+| --- | --- |
+| Developers | Implement criteria from the dataset and guides, then add the Playwright recipes to existing tests. |
+| Designers | Use the new-criterion guides and the engineering checklist for target size, focus, dragging, help placement, redundant entry, and authentication. |
+| QA engineers | Run the recipes, then complete the [screen reader checklists](./manual/README.md) and the remaining manual steps in the dataset. |
+| Compliance and accessibility leads | Filter WCAG 2.2 criteria by regime with the [compliance mapping](./docs/compliance-mapping.md). Confirm scope and legal duties with a qualified adviser. |
+
+## How this maps to laws
+
+The [compliance mapping](./docs/compliance-mapping.md) records whether each WCAG 2.2 criterion is in the technical standard currently used for that regime. Status does not decide whether a particular organisation or product is in scope. Official sources were checked on 28 December 2026.
+
+| Regime | Current technical baseline used in this mapping | WCAG 2.2 A/AA additions | Level AAA |
+| --- | --- | --- | --- |
+| EAA, via EN 301 549 v3.2.1 clause 9 | WCAG 2.1 Level AA, used as the engineering map for Annex I POUR | Best practice; present in published EN 301 549 v4.1.1 | Not required |
+| UK PSBAR | WCAG 2.2 Level AA, per GOV.UK guidance and GDS monitoring | Required | Not required |
+| ADA Title II | WCAG 2.1 Level AA | Not in the Title II technical standard | Not required |
+| ADA Title III | No codified web technical standard | No codified requirement; WCAG is commonly used as guidance | No codified requirement |
+
+A practical engineering target that covers every AA baseline in this table is **WCAG 2.2 Level AA**, plus 4.1.1 Parsing where a WCAG 2.1 report is still required.
+
+**This mapping is not legal advice.** Read [`docs/compliance-mapping.md`](./docs/compliance-mapping.md) for sources, WCAG 2.1 gaps, and the EN 301 549 v4.1.1 citation status.
 
 ## WCAG 2.2 scope
 
@@ -90,7 +170,8 @@ npm test
 - exactly nine criteria are marked `newInWcag22: true`
 - every `guidePath` exists, and every file in `guides/` is referenced
 - every `recipePath` and `testPath` exists when present
-- internal Markdown links in `README.md`, `CONTRIBUTING.md`, `guides/*.md`, `manual/*.md`, and `docs/*.md` resolve
+- internal Markdown links in `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `guides/*.md`, `manual/*.md`, and `docs/*.md` resolve
+- Markdown images in those files have non-empty alternative text and resolve when they point at a local file
 - mapping validation tests in `tests/validate-mapping.test.mjs` pass
 
 ## Automated and manual testing recipes
@@ -108,6 +189,8 @@ The recipes in [`recipes/`](./recipes/) fill those gaps with Playwright helpers.
 | [`recipes/accessible-auth.ts`](./recipes/accessible-auth.ts) | 3.3.8 | Dispatches paste on password and one-time-code fields and checks `current-password`, `new-password`, and `one-time-code` |
 | [`recipes/redundant-entry.ts`](./recipes/redundant-entry.ts) | 3.3.7 support | Flags personal-data fields that lack autocomplete tokens. Process reuse still needs a manual walkthrough |
 | [`recipes/dragging.ts`](./recipes/dragging.ts) | 2.5.7 support | Finds `draggable="true"` elements and nearby Move / increment controls. Confirming the alternative works is a manual check |
+
+3.2.6 Consistent Help currently has an engineering guide and no Playwright recipe.
 
 ### Run the recipes
 
@@ -204,23 +287,38 @@ Use this as a review pass after the dataset and guides. It is a practical subset
 - [ ] **4.1.2 Name, Role, Value:** Prefer native HTML. Custom widgets expose accurate name, role, state, and value.
 - [ ] **4.1.3 Status Messages:** Toasts, result counts, and loading states are announced with `role="status"` or an appropriate live region.
 
-## Related project
+## Roadmap
 
-See [practa11y/accessible-components](https://github.com/practa11y/accessible-components) for WCAG 2.2 tested UI patterns that implement several of these requirements.
+These items describe gaps that already exist in the repository. They are invitations to contribute, not shipped features.
+
+- Add a Playwright recipe, paired fixtures, and tests for [3.2.6 Consistent Help](./guides/3.2.6-consistent-help.md).
+- Extend [`recipes/focus-appearance.ts`](./recipes/focus-appearance.ts) toward 2.4.13 area and 3:1 contrast measurement, while keeping the current 2.4.7 heuristic honest.
+- Add Playwright projects for Firefox and WebKit. CI currently runs Chromium only.
+- Publish the recipes as an installable package. [`package.json`](./package.json) is currently `"private": true`.
+- Recheck EN 301 549 v4.1.1 Official Journal citation status and other mapping sources after the `verifiedOn` date of 28 December 2026.
+- Keep screen reader command lists aligned with vendor documentation when NVDA, JAWS, VoiceOver, or TalkBack publish updates.
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Run `npm run test:all` before opening a pull request.
+Contributions are welcome. Read the [contributing guide](./CONTRIBUTING.md) and the [Contributor Covenant](./CODE_OF_CONDUCT.md). Use the issue templates for a bug, a new check or recipe, or a correction. Run `npm run test:all` before opening a pull request.
+
+Questions: [info@practa11y.co.uk](mailto:info@practa11y.co.uk)
+
+## Related project
+
+See [practa11y/accessible-components](https://github.com/practa11y/accessible-components) for WCAG 2.2 tested UI patterns that implement several of these requirements.
 
 ## About PRACTA11Y LTD
 
 This checklist is maintained by **PRACTA11Y LTD** (UK Company No. 17632303).
 
-- Website: [https://practa11y.com](https://practa11y.com)
+- Website: [Practa11y](https://practa11y.com)
 - Contact: [info@practa11y.co.uk](mailto:info@practa11y.co.uk)
-- LinkedIn: [https://www.linkedin.com/company/practa11y/](https://www.linkedin.com/company/practa11y/)
-- Bluesky: [https://bsky.app/profile/practa11y.bsky.social](https://bsky.app/profile/practa11y.bsky.social)
-- YouTube: [https://www.youtube.com/@practa11y](https://www.youtube.com/@practa11y)
+- LinkedIn: [Practa11y on LinkedIn](https://www.linkedin.com/company/practa11y/)
+- Bluesky: [Practa11y on Bluesky](https://bsky.app/profile/practa11y.bsky.social)
+- YouTube: [Practa11y on YouTube](https://www.youtube.com/@practa11y)
+
+Credit: this open-source checklist is published by [Practa11y](https://practa11y.com), a UK accessibility product company. Follow [Practa11y on LinkedIn](https://www.linkedin.com/company/practa11y/).
 
 ## License
 

@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a problem with the dataset, validator, recipes, fixtures, or documentation.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the WCAG 2.2 checklist. Please search existing issues before opening a new one.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug and the result you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Include commands, file paths, criterion IDs, fixture URLs, or a short code sample.
+      placeholder: |
+        1. npm ci
+        2. npm run test:recipes
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the repository is affected?
+      options:
+        - Dataset or JSON Schema
+        - Compliance mapping
+        - Validator
+        - Playwright recipe or fixture
+        - Screen reader checklist
+        - Guide or README
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: criteria
+    attributes:
+      label: WCAG 2.2 success criteria
+      description: List criterion IDs if the bug is about a specific requirement, for example 2.5.8.
+      placeholder: 2.5.8
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version, operating system, and browser if relevant.
+      placeholder: Node.js 20, Ubuntu, Chromium
+    validations:
+      required: false

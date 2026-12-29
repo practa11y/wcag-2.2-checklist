@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Practa11y website
+    url: https://practa11y.com
+    about: Learn more about Practa11y, the maintainer of this checklist.
+  - name: Ask a question by email
+    url: mailto:info@practa11y.co.uk
+    about: Use email for conduct reports or questions that should not be filed as a public issue.

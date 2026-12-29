@@ -1,0 +1,45 @@
+name: New check or recipe
+description: Propose a new Playwright recipe, dataset check, fixture, or manual test step.
+title: "[Recipe]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Recipes in this repository must stay honest about what they can automate. Pair any new recipe with accessible and inaccessible fixtures and a Playwright test.
+  - type: input
+    id: criteria
+    attributes:
+      label: WCAG 2.2 success criteria
+      description: Criterion IDs this check would cover, for example 3.2.6.
+      placeholder: 3.2.6
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should the check or recipe do?
+      description: Describe the engineering check, the page behaviour it inspects, and the findings it should return.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: What must stay a manual review?
+      description: List exceptions, assistive technology checks, or judgements the automation cannot make.
+    validations:
+      required: true
+  - type: textarea
+    id: fixtures
+    attributes:
+      label: Fixture idea
+      description: Describe an accessible page that should pass and an inaccessible page that should fail.
+    validations:
+      required: false
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Scope
+      options:
+        - label: I understand this check cannot by itself prove WCAG conformance.
+          required: true

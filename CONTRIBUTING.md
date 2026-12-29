@@ -2,6 +2,8 @@
 
 Thank you for helping improve the WCAG 2.2 engineering checklist. This project is maintained by [PRACTA11Y LTD](https://practa11y.com).
 
+By participating, you agree to follow the [Contributor Covenant](./CODE_OF_CONDUCT.md).
+
 ## Getting started
 
 1. Fork and clone the repository.
@@ -16,7 +18,18 @@ npm run typecheck
 npm run test:recipes
 ```
 
-`npm test` checks the dataset against [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json), checks [`data/compliance-mapping.json`](./data/compliance-mapping.json) against [`schemas/compliance-mapping.schema.json`](./schemas/compliance-mapping.schema.json), confirms guide, recipe, and test files exist, and resolves internal Markdown links.
+`npm test` checks the dataset against [`schemas/wcag-2.2.schema.json`](./schemas/wcag-2.2.schema.json), checks [`data/compliance-mapping.json`](./data/compliance-mapping.json) against [`schemas/compliance-mapping.schema.json`](./schemas/compliance-mapping.schema.json), confirms guide, recipe, and test files exist, resolves internal Markdown links, and checks that Markdown images have alternative text.
+
+`npm run test:all` runs the validator, typecheck, and Playwright recipe tests together.
+
+## Ways to contribute
+
+- Report a bug with the bug report issue template.
+- Propose a new check or recipe with the matching issue template.
+- Correct a criterion, mapping, guide, or command with the correction issue template.
+- Improve documentation, fixtures, or tests in a pull request.
+
+Look for issues labelled `good first issue` if you want a scoped first change. The [roadmap](./README.md#roadmap) lists gaps that already exist in the repository.
 
 ## What to change
 
@@ -36,6 +49,7 @@ npm run test:recipes
 - Confirm that `npm test`, `npm run typecheck`, and `npm run test:recipes` exit 0.
 - Keep summaries and manual steps concrete enough for a keyboard and screen reader review.
 - Do not claim WCAG conformance for a product based only on this checklist.
+- Fill in the pull request template.
 
 ## Accessibility of contributions
 
@@ -45,6 +59,7 @@ Guides and examples should themselves be usable:
 - use descriptive link text
 - provide accessible code samples with names, labels, and keyboard support
 - prefer native HTML before ARIA
+- give Markdown images meaningful alternative text
 
 ## Contact
 

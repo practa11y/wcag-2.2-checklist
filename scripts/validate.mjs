@@ -251,7 +251,11 @@ function validateSchema(schemaRoot, schema, value, path) {
 }
 
 function collectMarkdownFiles() {
-  const files = [join(ROOT, "README.md"), join(ROOT, "CONTRIBUTING.md")];
+  const files = [
+    join(ROOT, "README.md"),
+    join(ROOT, "CONTRIBUTING.md"),
+    join(ROOT, "CODE_OF_CONDUCT.md"),
+  ];
   for (const directory of [GUIDES_DIR, MANUAL_DIR, DOCS_DIR]) {
     if (!existsSync(directory)) continue;
     for (const name of readdirSync(directory)) {
@@ -269,6 +273,16 @@ function extractMarkdownLinks(markdown) {
     links.push(match[2]);
   }
   return links;
+}
+
+function extractMarkdownImages(markdown) {
+  const images = [];
+  const pattern = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+  let match;
+  while ((match = pattern.exec(markdown))) {
+    images.push({ alt: match[1], href: match[2] });
+  }
+  return images;
 }
 
 function isExternalOrSpecial(href) {
@@ -299,6 +313,23 @@ function validateMarkdownLinks() {
       }
       if (!existsSync(target)) {
         fail(`${relative(ROOT, file)} has a broken internal link: ${href}`);
+      }
+    }
+    for (const image of extractMarkdownImages(markdown)) {
+      if (!image.alt.trim()) {
+        fail(`${relative(ROOT, file)} has a Markdown image without alternative text: ${image.href}`);
+      }
+      if (isExternalOrSpecial(image.href)) continue;
+      const [pathPart] = image.href.split("#");
+      if (!pathPart) continue;
+      const target = resolve(dirname(file), pathPart);
+      const relativeTarget = relative(ROOT, target);
+      if (relativeTarget.startsWith("..") || relativeTarget.includes(`..${sep}`)) {
+        fail(`${relative(ROOT, file)} links outside the repository: ${image.href}`);
+        continue;
+      }
+      if (!existsSync(target)) {
+        fail(`${relative(ROOT, file)} has a broken internal image: ${image.href}`);
       }
     }
   }
@@ -616,7 +647,8 @@ function main() {
   console.log("- compliance mapping ids match the WCAG 2.2 dataset");
   console.log("- compliance mapping source URLs are https, well-formed, and official");
   console.log("- guidePath values and guides/*.md files are consistent");
-  console.log("- internal Markdown links in README.md, CONTRIBUTING.md, guides/*.md, manual/*.md, and docs/*.md resolve");
+  console.log("- internal Markdown links in README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, guides/*.md, manual/*.md, and docs/*.md resolve");
+  console.log("- Markdown images in those files have alternative text and resolve when they point at a local file");
   console.log("- recipePath and testPath values resolve when present");
 }
 

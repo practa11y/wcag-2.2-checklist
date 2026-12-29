@@ -1,0 +1,37 @@
+name: Correction
+description: Correct a criterion, mapping, guide, command, or other factual error.
+title: "[Correction]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for factual errors in the dataset, compliance mapping, guides, screen reader commands, or README. Official W3C titles, numbers, levels, and Understanding URLs change only when W3C publishes a correction.
+  - type: input
+    id: location
+    attributes:
+      label: Where is the error?
+      description: File path and, if relevant, criterion ID or heading.
+      placeholder: data/compliance-mapping.json, criterion 2.5.8
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does the repository currently say?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL
+      description: Link to W3C, legislation, a standards body, or vendor documentation that supports the correction.
+      placeholder: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+    validations:
+      required: true
