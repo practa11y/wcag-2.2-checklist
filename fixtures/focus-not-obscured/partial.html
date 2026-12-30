@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Partly covered delivery notes</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+    <style>
+      .field {
+        position: relative;
+        max-width: 20rem;
+      }
+
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 3rem;
+      }
+
+      #banner {
+        position: absolute;
+        inset: 0 0 0 auto;
+        display: grid;
+        place-items: center;
+        width: 40%;
+        background: #0b1f33;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Delivery details</h1>
+      <label for="notes">Delivery notes</label>
+      <div class="field">
+        <input id="notes" name="notes" />
+        <span id="banner">Free delivery</span>
+      </div>
+      <p>Press Tab to focus the field. Its left side stays visible, so it passes 2.4.11.
+        Check 2.4.12 manually. The banner hides the right side of the field.</p>
+    </main>
+  </body>
+</html>
