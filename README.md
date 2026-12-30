@@ -54,6 +54,13 @@ npm run typecheck
 npm run test:recipes
 ```
 
+After installing the dependencies and Chromium, run a single recipe test
+file from the repository root. For example, to check only the target size fixtures, run
+
+```sh
+npx playwright test tests/target-size.spec.ts
+```
+
 `npm test` validates the dataset, schemas, compliance mapping, guides, and internal Markdown links. `npm run test:recipes` runs the Playwright tests against the paired fixtures. `npm run test:all` runs the validator, typecheck, and recipe tests together.
 
 To use a recipe in your own Playwright test, import it from [`recipes/index.ts`](./recipes/index.ts). See the [usage snippet](#usage-snippet).
