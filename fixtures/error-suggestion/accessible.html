@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Error: Booking details</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Booking details</h1>
+      <form novalidate>
+        <p>
+          <label for="email">Email</label>
+          <span id="email-error" class="error-message">
+            Enter an email address in the format name@example.com
+          </span>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            value="alex@"
+            aria-invalid="true"
+            aria-describedby="email-error"
+          />
+        </p>
+        <p>
+          <label for="month">Month</label>
+          <span id="month-error" class="error-message">
+            Enter a month name, for example March. Do you mean December?
+          </span>
+          <input
+            id="month"
+            name="month"
+            value="12"
+            aria-invalid="true"
+            aria-describedby="month-error"
+          />
+        </p>
+        <button type="submit">Continue</button>
+      </form>
+    </main>
+  </body>
+</html>

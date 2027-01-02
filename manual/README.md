@@ -31,7 +31,7 @@ If a command differs on your version, follow the vendor documentation for that v
 
 ## Related engineering guides
 
-The deep-dive guides remain the engineering source for each new WCAG 2.2 criterion:
+The deep-dive guides remain the engineering source for each documented criterion:
 
 - [2.4.11 Focus Not Obscured](../guides/2.4.11-focus-not-obscured-minimum.md)
 - [2.4.13 Focus Appearance](../guides/2.4.13-focus-appearance.md)
@@ -40,3 +40,10 @@ The deep-dive guides remain the engineering source for each new WCAG 2.2 criteri
 - [3.2.6 Consistent Help](../guides/3.2.6-consistent-help.md)
 - [3.3.7 Redundant Entry](../guides/3.3.7-redundant-entry.md)
 - [3.3.8 Accessible Authentication](../guides/3.3.8-accessible-authentication.md)
+- [1.3.5 Identify Input Purpose](../guides/1.3.5-identify-input-purpose.md)
+- [2.5.3 Label in Name](../guides/2.5.3-label-in-name.md)
+- [3.3.1 Error Identification](../guides/3.3.1-error-identification.md)
+- [3.3.2 Labels or Instructions](../guides/3.3.2-labels-or-instructions.md)
+- [3.3.3 Error Suggestion](../guides/3.3.3-error-suggestion.md)
+- [3.3.4 Error Prevention (Legal, Financial, Data)](../guides/3.3.4-error-prevention-legal-financial-data.md)
+- [4.1.3 Status Messages](../guides/4.1.3-status-messages.md)

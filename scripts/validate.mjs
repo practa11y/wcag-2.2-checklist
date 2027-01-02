@@ -438,8 +438,8 @@ function validateDatasetRules(dataset) {
     .filter((name) => name.endsWith(".md"))
     .map((name) => `guides/${name}`);
 
-  if (guideFiles.length !== 7) {
-    fail(`Expected 7 engineering guides, found ${guideFiles.length}`);
+  if (guideFiles.length !== 14) {
+    fail(`Expected 14 engineering guides, found ${guideFiles.length}`);
   }
 
   for (const guide of guideFiles) {

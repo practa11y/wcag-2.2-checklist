@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create account</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Create account</h1>
+      <form>
+        <p>Required fields are marked (required).</p>
+        <p>
+          <label for="email">Email (required)</label>
+          <span id="email-hint" class="hint">Use the format name@example.com.</span>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            aria-describedby="email-hint"
+          />
+        </p>
+        <p>
+          <label for="dob">Date of birth (required)</label>
+          <span id="dob-hint" class="hint">For example, 27 03 1990.</span>
+          <input id="dob" name="dob" autocomplete="bday" aria-describedby="dob-hint" />
+        </p>
+        <p>
+          <label for="password">Password (required)</label>
+          <span id="password-hint" class="hint">Use at least 8 characters, including a number.</span>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            aria-describedby="password-hint"
+          />
+        </p>
+        <button type="submit">Create account</button>
+      </form>
+    </main>
+  </body>
+</html>

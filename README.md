@@ -21,6 +21,7 @@ The diagram matches files in this repository. The left panel is the review check
 - [How this maps to laws](#how-this-maps-to-laws)
 - [WCAG 2.2 scope](#wcag-22-scope)
 - [New WCAG 2.2 criteria and guides](#new-wcag-22-criteria-and-guides)
+- [Form, name, and status guides](#form-name-and-status-guides)
 - [Dataset fields](#dataset-fields)
 - [Validate the dataset](#validate-the-dataset)
 - [Automated and manual testing recipes](#automated-and-manual-testing-recipes)
@@ -36,7 +37,7 @@ The diagram matches files in this repository. The left panel is the review check
 ### Use the checklist
 
 1. Read the [engineering checklist](#engineering-checklist) for a practical WCAG 2.2 review pass.
-2. Open a [guide for a new WCAG 2.2 criterion](#new-wcag-22-criteria-and-guides) when you need implementation and test detail.
+2. Open a [guide for a new WCAG 2.2 criterion](#new-wcag-22-criteria-and-guides) or a [form, name, or status guide](#form-name-and-status-guides) when you need implementation and test detail.
 3. Look up the same criterion `id` in [`data/wcag-2.2.json`](./data/wcag-2.2.json) for summaries, axe-core rules, and manual steps.
 4. Check [`data/compliance-mapping.json`](./data/compliance-mapping.json) when you need the EAA, EN 301 549, UK PSBAR, or ADA status. The mapping is not legal advice.
 
@@ -68,7 +69,7 @@ To use a recipe in your own Playwright test, import it from [`recipes/index.ts`]
 | [`schemas/compliance-mapping.schema.json`](./schemas/compliance-mapping.schema.json) | JSON Schema for the compliance mapping |
 | [`docs/compliance-mapping.md`](./docs/compliance-mapping.md) | How the mapping works, including WCAG 2.1 and 2.2 gaps. Not legal advice |
 | [`docs/wcag-2.2-checklist-overview.svg`](./docs/wcag-2.2-checklist-overview.svg) | Accessible overview diagram used in this README |
-| [`guides/`](./guides/) | Engineering guides for the nine new WCAG 2.2 criteria |
+| [`guides/`](./guides/) | Engineering guides for the nine new WCAG 2.2 criteria, plus form, name, and status criteria that teams review on every product |
 | [`scripts/validate.mjs`](./scripts/validate.mjs) | Node.js validator for the dataset, compliance mapping, schema, guides, and links |
 | [`recipes/`](./recipes/) | Importable Playwright helpers for axe scans and WCAG 2.2 checks that axe-core does not fully cover |
 | [`fixtures/`](./fixtures/) | Paired accessible and inaccessible HTML pages for each recipe |
@@ -138,6 +139,22 @@ Automated checks use real axe-core rule IDs where a rule exists. Many WCAG 2.2 c
 
 The focus appearance guide also covers 2.4.7 Focus Visible, because a missing indicator fails Level AA before size and contrast can be assessed.
 
+## Form, name, and status guides
+
+These Level A and AA criteria already existed before WCAG 2.2. They apply to forms, control names, and announcements on most products, and they did not previously have engineering guides in this repository.
+
+| Criterion | Level | Guide |
+| --- | --- | --- |
+| 1.3.5 Identify Input Purpose | AA | [Identify input purpose](./guides/1.3.5-identify-input-purpose.md) |
+| 2.5.3 Label in Name | A | [Label in Name](./guides/2.5.3-label-in-name.md) |
+| 3.3.1 Error Identification | A | [Error identification](./guides/3.3.1-error-identification.md) |
+| 3.3.2 Labels or Instructions | A | [Labels or instructions](./guides/3.3.2-labels-or-instructions.md) |
+| 3.3.3 Error Suggestion | AA | [Error suggestion](./guides/3.3.3-error-suggestion.md) |
+| 3.3.4 Error Prevention (Legal, Financial, Data) | AA | [Error prevention](./guides/3.3.4-error-prevention-legal-financial-data.md) |
+| 4.1.3 Status Messages | AA | [Status messages](./guides/4.1.3-status-messages.md) |
+
+The examples follow W3C Understanding documents, GOV.UK validation and error-summary patterns, React Aria form labelling, and axe-core rules such as `autocomplete-valid` and `label-content-name-mismatch`. Automated recipes stay honest about what they cannot prove.
+
 ## Dataset fields
 
 Each object in `criteria` includes:
@@ -189,6 +206,13 @@ The recipes in [`recipes/`](./recipes/) fill those gaps with Playwright helpers.
 | [`recipes/accessible-auth.ts`](./recipes/accessible-auth.ts) | 3.3.8 | Dispatches paste on password and one-time-code fields and checks `current-password`, `new-password`, and `one-time-code` |
 | [`recipes/redundant-entry.ts`](./recipes/redundant-entry.ts) | 3.3.7 support | Flags personal-data fields that lack autocomplete tokens. Process reuse still needs a manual walkthrough |
 | [`recipes/dragging.ts`](./recipes/dragging.ts) | 2.5.7 support | Finds `draggable="true"` elements and nearby Move / increment controls. Confirming the alternative works is a manual check |
+| [`recipes/identify-input-purpose.ts`](./recipes/identify-input-purpose.ts) | 1.3.5 | Flags personal-looking fields that lack a valid WCAG input-purpose `autocomplete` token |
+| [`recipes/label-in-name.ts`](./recipes/label-in-name.ts) | 2.5.3 | Checks that visible text on buttons, links, and labelled fields is contained in the accessible name |
+| [`recipes/labels-or-instructions.ts`](./recipes/labels-or-instructions.ts) | 3.3.2 | Flags fields that have no visible label, including placeholder-only and `aria-label`-only fields |
+| [`recipes/error-identification.ts`](./recipes/error-identification.ts) | 3.3.1 | After errors are shown, checks that invalid fields have associated error text |
+| [`recipes/error-suggestion.ts`](./recipes/error-suggestion.ts) | 3.3.3 | Flags generic error strings and looks for correction language |
+| [`recipes/error-prevention.ts`](./recipes/error-prevention.ts) | 3.3.4 support | Looks for payment, legal, delete, or test-submit actions and for review, confirm, or undo mechanisms |
+| [`recipes/status-messages.ts`](./recipes/status-messages.ts) | 4.1.3 | Checks that visible status text is exposed through a live-region role or `aria-live` |
 
 3.2.6 Consistent Help currently has an engineering guide and no Playwright recipe.
 
@@ -243,6 +267,12 @@ Each recipe returns findings with `pass`, `fail`, or `manual-review`. A result i
 - Focus appearance is a 2.4.7 heuristic. 2.4.13 still needs indicator area and 3:1 contrast measurement.
 - Accessible authentication checks paste cancellation and autocomplete tokens. CAPTCHA alternatives and password-manager filling still need a manual sign-in.
 - Redundant entry and dragging helpers catch missing autocomplete tokens or missing Move buttons. They do not complete the WCAG evaluation.
+- Identify input purpose cannot decide whether a field is about the user or about someone else.
+- Label in Name uses a simplified accessible-name comparison. Confirm speech-input activation by hand.
+- Labels or instructions checks for a visible label. Format hints and required-field wording still need review.
+- Error identification and error suggestion inspect messages already on the page. Submit invalid values first.
+- Error prevention looks for review or confirmation structure. Whether a transaction is reversible is a process check.
+- Status messages check live-region markup. Screen reader announcement without a focus move still needs a manual pass.
 - Repeat keyboard checks at 200% zoom and at a 320 CSS pixel viewport.
 
 GitHub Actions installs dependencies, runs the validator and typecheck, installs Playwright Chromium, and runs the recipe tests on pushes to `main` and on pull requests.
