@@ -29,3 +29,30 @@ textarea {
   outline: 3px solid #0b1f33;
   outline-offset: 2px;
 }
+
+label {
+  display: block;
+  font-weight: 700;
+}
+
+.hint {
+  display: block;
+  margin: 0.25rem 0;
+}
+
+.error-message {
+  display: block;
+  color: #b10e1e;
+  font-weight: 700;
+}
+
+.is-invalid,
+input[aria-invalid="true"] {
+  border: 2px solid #b10e1e;
+}
+
+.error-summary {
+  border: 4px solid #b10e1e;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}

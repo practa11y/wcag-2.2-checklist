@@ -38,7 +38,7 @@ Look for issues labelled `good first issue` if you want a scoped first change. T
 - Keep official W3C titles, success criterion numbers, levels, and Understanding URLs unchanged unless W3C publishes a correction.
 - Do not add 4.1.1 Parsing as an active criterion. It is obsolete and removed in WCAG 2.2.
 - Keep the nine WCAG 2.2 additions marked `newInWcag22: true`: 2.4.11, 2.4.12, 2.4.13, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8, and 3.3.9.
-- Update the matching file in [`guides/`](./guides/) when engineering advice for a new WCAG 2.2 criterion changes.
+- Update the matching file in [`guides/`](./guides/) when engineering advice for a documented criterion changes.
 - Keep recipes in [`recipes/`](./recipes/) honest about what they can automate. Pair each recipe with fixtures and a Playwright test that passes on the accessible page and fails on the inaccessible page.
 - Update [`manual/`](./manual/) only with key commands taken from vendor documentation.
 - Use real axe-core rule IDs only. If a criterion cannot be automated reliably, set `howToTest.automated` to `false` and leave `axeRules` empty or limited to rules that actually apply. Verify axe tags against the installed axe-core version.

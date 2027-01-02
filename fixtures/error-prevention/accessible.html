@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check your order before you pay</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Check your order before you pay</h1>
+      <dl>
+        <div>
+          <dt>Item</dt>
+          <dd>Wool scarf <a href="/error-prevention/accessible.html">Change item</a></dd>
+        </div>
+        <div>
+          <dt>Delivery date</dt>
+          <dd>12 January 2027 <a href="/error-prevention/accessible.html">Change delivery date</a></dd>
+        </div>
+        <div>
+          <dt>Total</dt>
+          <dd>£48.00</dd>
+        </div>
+      </dl>
+      <form>
+        <p>
+          <label>
+            <input id="confirm-order" name="confirm" type="checkbox" />
+            I confirm the order details are correct
+          </label>
+        </p>
+        <button type="submit">Confirm and pay £48.00</button>
+      </form>
+    </main>
+  </body>
+</html>

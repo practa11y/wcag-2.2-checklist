@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search products</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Search products</h1>
+      <form id="search">
+        <p>
+          <label for="q">Search</label>
+          <input id="q" name="q" type="search" />
+        </p>
+        <button type="submit">Search</button>
+      </form>
+      <p id="status"></p>
+      <ul id="results"></ul>
+    </main>
+    <script>
+      const form = document.querySelector("#search");
+      const status = document.querySelector("#status");
+      const results = document.querySelector("#results");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const items = ["Wool scarf", "Wool hat"];
+        status.textContent = items.length + " results returned";
+        results.replaceChildren(
+          ...items.map((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            return li;
+          }),
+        );
+      });
+    </script>
+  </body>
+</html>

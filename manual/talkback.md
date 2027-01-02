@@ -64,10 +64,22 @@ Use reading controls to move by headings, links, or controls when those options 
 2. Repeat on several pages in the same set.
 3. Expected: help mechanisms appear in the same relative order.
 
-### 3.3.2 Labels or Instructions / 3.3.7 Redundant Entry
+### 1.3.5 Identify Input Purpose / 3.3.2 Labels or Instructions / 3.3.7 Redundant Entry
 
 1. Move through form fields.
 2. Expected: each field announces its label. Later steps announce reused values unless an exception applies.
+3. Confirm the visible label still announces. Autofill is not proof of 1.3.5.
+
+### 2.5.3 Label in Name
+
+1. Swipe to each button and link.
+2. Expected: the announced name includes the visible words on the control.
+
+### 3.3.1 Error Identification / 3.3.3 Error Suggestion
+
+1. Submit the form with missing and invalid values.
+2. Read any error summary, then move to each invalid field.
+3. Expected: TalkBack announces the field and the error text, including a correction when one is known.
 
 ### 3.3.8 Accessible Authentication (Minimum)
 
@@ -75,7 +87,13 @@ Use reading controls to move by headings, links, or controls when those options 
 2. Paste with the default TalkBack paste gesture, three-finger triple tap, or a hardware keyboard paste command.
 3. Expected: the field label is announced and paste is accepted.
 
+### 3.3.4 Error Prevention (Legal, Financial, Data)
+
+1. Complete a payment, booking, or delete flow.
+2. Expected: TalkBack announces a review step, change links, or a confirmation control before the action is final.
+
 ### 4.1.2 Name, Role, Value / 4.1.3 Status Messages
 
 1. Swipe to each custom widget and double-tap to operate it.
-2. Expected: name, role, and state are announced. Status messages are spoken without moving TalkBack focus.
+2. Trigger a search, save, or cart update that does not move focus.
+3. Expected: name, role, and state are announced. Status messages are spoken without moving TalkBack focus.

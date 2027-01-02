@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Booking details</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Booking details</h1>
+      <form>
+        <p>
+          <label for="email">Email</label>
+          <span id="email-error" class="error-message">Invalid</span>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            value="alex@"
+            aria-invalid="true"
+            aria-describedby="email-error"
+          />
+        </p>
+        <p>
+          <label for="month">Month</label>
+          <span id="month-error" class="error-message">Error</span>
+          <input
+            id="month"
+            name="month"
+            value="12"
+            aria-invalid="true"
+            aria-describedby="month-error"
+          />
+        </p>
+        <button type="submit">Continue</button>
+      </form>
+    </main>
+  </body>
+</html>

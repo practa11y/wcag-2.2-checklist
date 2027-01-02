@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Error: Contact details</title>
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <main>
+      <div class="error-summary" role="alert" tabindex="-1">
+        <h2>There is a problem</h2>
+        <ul>
+          <li><a href="#full-name">Enter your full name</a></li>
+          <li><a href="#email">Enter an email address in the format name@example.com</a></li>
+        </ul>
+      </div>
+      <h1>Contact details</h1>
+      <form novalidate>
+        <p>
+          <label for="full-name">Full name</label>
+          <span id="full-name-error" class="error-message">Error: Enter your full name</span>
+          <input
+            id="full-name"
+            name="name"
+            autocomplete="name"
+            aria-invalid="true"
+            aria-describedby="full-name-error"
+          />
+        </p>
+        <p>
+          <label for="email">Email</label>
+          <span id="email-hint" class="hint">We will send the receipt to this address.</span>
+          <span id="email-error" class="error-message">
+            Error: Enter an email address in the format name@example.com
+          </span>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            value="alex@"
+            aria-invalid="true"
+            aria-describedby="email-hint email-error"
+          />
+        </p>
+        <button type="submit">Continue</button>
+      </form>
+    </main>
+  </body>
+</html>
